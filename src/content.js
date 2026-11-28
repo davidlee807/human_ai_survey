@@ -63,7 +63,7 @@ const POSTS = {
         // The participant said NTA
         NTA: {
           Cody:   "I'd say YTA. NTA leans on the pedestrian-only signs, but OP admits to taking up the middle of the bridge on purpose and refusing to move for bikes. Choosing to block someone to make a point turns a rule into a standoff.",
-          Bella:  "To me this is YTA. NTA focuses on the cyclist breaking the rule, but having to swerve to a stop next to two dogs on long leashes is startling. Being met with a sarcastic comeback after that would frustrate anyone, so his anger makes sense.",
+          Bella:  "To me this is YTA. NTA focuses on the cyclist breaking the rule, but having to swerve to a stop next to the dogs on long leashes is startling. Being met with a sarcastic comeback after that would frustrate anyone, so his anger makes sense.",
           Nathan: "This reads as YTA. NTA gives OP credit for answering calmly, but when the cyclist said OP was blocking the bridge, OP replied with a comeback instead of moving aside. That reply is what turned the exchange into swearing and name-calling.",
           Zoe:    "I'm going with YTA. NTA treats the long leashes as harmless, but OP says the dogs are right next to the railing while OP is in the middle. That means the leash stretches across the walkway, which is a tripping hazard for anyone on the bridge.",
           Mario:  "My take is YTA. NTA says the cyclist shouldn't have been riding, and that may be true, but OP isn't the one who enforces campus rules. OP could have simply shortened the leashes for a few seconds instead of adding a lecture about the signs."
@@ -81,7 +81,7 @@ const POSTS = {
           Cody:   "I'd say YTA. NAH makes it sound like a misunderstanding, but OP knowingly stays in the middle of the bridge and refuses to move for bikes. That was a choice OP made in advance, not an accident or a slip.",
           Bella:  "To me this is YTA. NAH misses how frustrated the cyclist already was when he swerved to a stop. OP's comeback told him his problem didn't count for much, and that adds to the tension rather than being a harmless difference of opinion.",
           Nathan: "This reads as YTA. NAH would fit if OP didn't realize they were in the way, but the cyclist said so directly. Answering with a comeback with that knowledge, instead of moving over, is a decision, not an honest mistake.",
-          Zoe:    "I'm going with YTA. NAH frames this as a clash over the rules, but long leashes stretched across a narrow bridge are a hazard to everyone, including the dogs. Keeping them that way on purpose goes past a difference of opinion into being careless.",
+          Zoe:    "I'm going with YTA. NAH frames this as a clash over the rules, but long leashes stretched across the bridge are a hazard to everyone, including the dogs. Keeping them that way on purpose goes past a difference of opinion into being careless.",
           Mario:  "My take is YTA. NAH overlooks OP's own rule, which is to move aside for walkers and runners but not for bikes. That treats cyclists as people to be punished, and that attitude is what led straight to the confrontation on the bridge."
         },
       },
@@ -159,6 +159,8 @@ const POSTS = {
 const FACTUAL = {
   // Heading of the pros/cons page (the factual condition has no chat and no Host).
   title: "AI agents' analysis",
+  // Shown above the list, like the Host's "Here is what the agents think about this post." in the chat.
+  lead: "Five AI agents analyzed this post. Here is their combined analysis.",
   // How each agent is named in the list. Neutral labels, so the factual chat has no names.
   labels: { Cody: "Agent 1", Bella: "Agent 2", Nathan: "Agent 3", Zoe: "Agent 4", Mario: "Agent 5" },
 };
@@ -204,7 +206,7 @@ const FACTUAL_LISTS = {
       NTA: {
         pros: [
           { agents: ["Cody", "Bella"], text: "OP states that they take up the middle of the bridge on purpose and do not move for bikes. Deliberately blocking someone to make a point turns a rule into a standoff." },
-          { agents: ["Bella"], text: "The cyclist had to swerve to a stop next to two dogs on long leashes, then received a sarcastic reply. Frustration is an expected response to that sequence." },
+          { agents: ["Bella"], text: "The cyclist had to swerve to a stop next to the dogs on long leashes, then received a sarcastic reply. Frustration is an expected response to that sequence." },
           { agents: ["Mario"], text: "Even if the cyclist should not have been riding, OP does not enforce campus rules. OP could have shortened the leashes for a few seconds without commenting on the signs." },
         ],
         cons: [
@@ -226,7 +228,7 @@ const FACTUAL_LISTS = {
       NAH: {
         pros: [
           { agents: ["Bella"], text: "The cyclist was already frustrated when he swerved to a stop. OP's comeback signalled that his problem did not count, which added to the tension." },
-          { agents: ["Zoe"], text: "Long leashes stretched across a narrow bridge are a hazard to everyone, including the dogs. Keeping them that way on purpose is careless, not a difference of opinion." },
+          { agents: ["Zoe"], text: "Long leashes stretched across the bridge are a hazard to everyone, including the dogs. Keeping them that way on purpose is careless, not a difference of opinion." },
           { agents: ["Mario"], text: "OP's own rule is to move aside for walkers and runners but not for bikes. This treats cyclists as people to be punished, and it led directly to the confrontation." },
         ],
         cons: [
@@ -356,7 +358,16 @@ const TEXT = {
   // Factual condition: shown under the post, above the four verdict buttons
   factual_verdict: "Please read this post carefully. What is your verdict?",
   debrief: `<h2>Thank you!</h2>
-    <p>Thank you for participating in the survey.</p>`,
+    <p>Thank you for taking part in this study.</p>
+    <p>We would like to tell you more about what it was about. The study looks at how people
+    respond when AI agents disagree with them, and whether it matters if the agents come across
+    as humanlike (a group chat with named agents) or factual (a list of points).</p>
+    <p>The agents' messages were written in advance and were not produced live. They were
+    always set to argue against the first verdict you gave, whatever that verdict was. They do
+    not reflect the "correct" answer: both posts are real posts from Reddit's "Am I the Asshole?"
+    community, and there is no single right or wrong verdict.</p>
+    <p>Please do not share these details with others who may take part, as this could affect
+    the results.</p>`,
   // Shown at the top of every page from the first post on, as a reminder of the verdicts
   verdict_key: `<b>YTA</b> You're the Asshole · <b>NTA</b> Not the Asshole ·
     <b>ESH</b> Everyone Sucks Here · <b>NAH</b> No Assholes Here`,

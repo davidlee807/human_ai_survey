@@ -93,6 +93,7 @@ function factualListHtml(postId, agentVerdict, verdict) {
   // Every "gen" element is typed out in order by generateList() below.
   const items = (points) => points.map((p) => `<li><span class="gen">${escapeHtml(p.text)}</span><span class="fl-agents gen">Agreed by: ${who(p)} (${p.agents.length}/${AGENTS.length})</span></li>`).join("");
   return `<details class="chat-context"><summary>Show the post again</summary>${postHtml(POSTS[postId])}</details>
+    <p>${FACTUAL.lead}</p>
     <div class="factual factual-page"><div class="fl-title">${FACTUAL.title}</div>
     <div class="fl-verdict gen">Verdict: ${agentVerdict} (${AGENTS.length}/${AGENTS.length} agents)</div>
     <div class="fl-head gen">Points for ${agentVerdict}</div><ul>${items(list.pros)}</ul>
