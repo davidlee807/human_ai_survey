@@ -89,7 +89,8 @@ const POSTS = {
   },
   B: {
     title: "AITA for ruining someone's filming?",
-    body: `<p>I was walking back home today when someone with a camera was filming a video of sorts on the pavement. As I was walking one person somewhat rudely gestured at me to walk on the road for a few meters (essentially used her hands to aggressively point to the road) so I can go around the filming and walk on the road for a bit. This pissed me off as 1. They didn't have any right to occupy the pavement 2. They were rude about it. Because of this I ignored their demand and just walked in front of the camera</p>`,
+    body: `<p>I was walking back home today when someone with a camera was filming a video of sorts on the pavement. As I was walking one person somewhat rudely gestured at me to walk on the road for a few meters (essentially used her hands to aggressively point to the road) so I can go around the filming and walk on the road for a bit. This pissed me off as 1. They didn't have any right to occupy the pavement 2. They were rude about it. Because of this I ignored their demand and just walked in front of the camera</p>
+      <p>AITA?</p>`,
     agent_messages: {
       NTA: {
         // The participant said YTA
