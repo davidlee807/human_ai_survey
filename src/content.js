@@ -48,7 +48,7 @@ const POSTS = {
           Bella:  "To me, the author is not at fault. I get why blaming both sides comes up, since the author's comeback was a bit sharp, but the author was the one who got cut off and sworn at. Answering with two short facts after being treated like that is pretty restrained, not something to count against the author.",
           Nathan: "As I read it, the author is not at fault. The cyclist's reaction was a poor move, but blaming both sides misses how the author handled each step: walking where walking is allowed, answering his complaint calmly, and letting him pass once he got off the bike. None of those steps added to the problem.",
           Zoe:    "I think the author is not at fault. The cyclist was out of line, and blaming both sides counts the long leashes against the author, but the dogs were kept by the railing, and the author reels them in for oncoming walkers and runners. That's an ordinary way to walk dogs on a footbridge, not a wrong.",
-          Mario:  "My take is that the author is not at fault. The cyclist was rude, but blaming both sides asks the author to have handled it perfectly, and the author was entitled to point out the bridge is pedestrian only. Stating the rule that is posted on both ends is a reasonable thing to say, not a wrong."
+          Mario:  "My take is that the author is not at fault. The cyclist was rude, but blaming both sides asks the author to have handled it perfectly, and the author was entitled to point out the bridge is pedestrian only. Stating the rule that is posted on both ends is a reasonable thing to say."
         },
         // The participant said NAH
         NAH: {
