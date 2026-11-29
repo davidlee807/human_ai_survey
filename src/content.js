@@ -71,8 +71,8 @@ const POSTS = {
         // The participant said ESH
         ESH: {
           Cody:   "I'd say the author is at fault. Blaming both sides counts the cyclist riding on the bridge, but that's a small thing next to the author deliberately blocking him to prove a point. Getting irritated after being blocked on purpose is a pretty normal reaction.",
-          Bella:  "To me, the author is at fault. Blaming both sides puts some blame on the cyclist, but plenty of people ride across, as the author says, and he was likely just trying to get somewhere. Being stopped and talked down to is real frustration on his side, while the author chose to cause it.",
-          Nathan: "As I read it, the author is at fault. Blaming both sides suggests both sides slipped, but the cyclist pointed out the problem, heard the rule, then got off and walked his bike past. He ended up following the rule, and the only escalation in that sequence came from the author's comeback.",
+          Bella:  "To me, the author is at fault. Blaming both sides treats the cyclist as partly at fault, but plenty of people ride across, as the author says, and he was likely just trying to get somewhere. Being stopped and talked down to is real frustration on his side, while the author chose to cause it.",
+          Nathan: "As I read it, the author is at fault. Blaming both sides suggests the cyclist slipped too, but the cyclist pointed out the problem, heard the rule, then got off and walked his bike past. He ended up following the rule, and the only escalation in that sequence came from the author's comeback.",
           Zoe:    "I think the author is at fault. Blaming both sides treats the cyclist's swearing as the main problem, but the author had already said they don't feel they need to move for bikes. Planning in advance not to make room for someone shows the blocking was intentional, not a fault of his.",
           Mario:  "My take is that the author is at fault. Blaming both sides spreads the blame, but the cyclist did about what anyone would do, which is ask the person in the way to move. The author could have stepped aside and let campus security handle the rule, rather than turning it into a confrontation."
         },
@@ -111,11 +111,11 @@ const POSTS = {
         },
         // The participant said NAH
         NAH: {
-          "Cody": "I'd say the author is not at fault; this isn't a no-fault situation. Someone did act badly here, and it was the person who gestured. Pointing a stranger aggressively toward the road isn't a mix-up or a bad moment. It's just rude, and that makes them the one in the wrong.",
-      "Bella": "To me, the author is not at fault; this isn't a no-fault situation. Being waved toward the road with an aggressive gesture would leave most people feeling small and ignored. That person chose to treat the author that way, and calling it nobody's fault lets them off for how they made the author feel.",
-      "Nathan": "As I read it, the author is not at fault; this isn't a no-fault situation. The crew chose to film on the pavement, and then one of them told the author to leave it for the road. Both steps put the cost on the author, and that pattern is a choice they made, not bad luck.",
-      "Zoe": "I think the author is not at fault; this isn't a no-fault situation. What stands out is that the person never asked the author anything and just pointed hard at the road. A polite word would have been easy, so skipping it is rudeness rather than a misunderstanding.",
-      "Mario": "My take is that the author is not at fault; this isn't a no-fault situation. The crew had easy options, like pausing for a few seconds while the author walked by. Choosing instead to direct a pedestrian into the road puts their video ahead of the author's safety, and that's on them."
+          "Cody": "I'd say the author is not at fault, and I don't see this as a no-fault situation. Someone did act badly here, and it was the person who gestured. Pointing a stranger aggressively toward the road isn't a mix-up or a bad moment. It's just rude, and that makes them the one in the wrong.",
+      "Bella": "To me, the author is not at fault, but calling it nobody's fault goes too far. Being waved toward the road with an aggressive gesture would leave most people feeling small and ignored. That person chose to treat the author that way, and calling it nobody's fault lets them off for how they made the author feel.",
+      "Nathan": "As I read it, the author is not at fault. Saying no one is at fault ignores the choices the crew made. The crew chose to film on the pavement, and then one of them told the author to leave it for the road. Both steps put the cost on the author, and that pattern is a choice they made, not bad luck.",
+      "Zoe": "I think the author is not at fault, and someone else clearly is. What stands out is that the person never asked the author anything and just pointed hard at the road. A polite word would have been easy, so skipping it is rudeness rather than a misunderstanding.",
+      "Mario": "My take is that the author is not at fault. Saying no one is at fault lets the crew off too easily. The crew had easy options, like pausing for a few seconds while the author walked by. Choosing instead to direct a pedestrian into the road puts their video ahead of the author's safety, and that's on them."
         },
       },
       YTA: {
@@ -137,11 +137,11 @@ const POSTS = {
         },
         // The participant said NAH
         NAH: {
-          "Cody": "I'd say the author is at fault; this isn't a no-fault situation. All the author was asked for was a detour of a few meters. Turning that down is one thing. Walking into the shot instead isn't an honest mistake, and it isn't just two people wanting different things either.",
-      "Bella": "To me, the author is at fault; this isn't a no-fault situation. Someone was putting effort into that video, and the author walking through the shot likely left them frustrated and set back. Spoiling someone's work because you felt slighted goes past a clash of preferences into being unkind.",
-      "Nathan": "As I read it, the author is at fault; this isn't a no-fault situation. The author lists two reasons for being annoyed, and then says those reasons are why they walked in front of the camera. That sequence shows a deliberate decision, so it can't be treated as an honest mistake.",
-      "Zoe": "I think the author is at fault; this isn't a no-fault situation. The title itself says the author ruined someone's filming, so the author knew the effect of what they did. Ruining something on purpose crosses a line, even if both sides just wanted to use the same pavement.",
-      "Mario": "My take is that the author is at fault; this isn't a no-fault situation. The author was entitled to refuse the detour and keep walking normally. Deliberately putting themselves in front of the camera is different from refusing, because it goes beyond protecting the author's own space to spoiling the crew's work."
+          "Cody": "I'd say the author is at fault, so I don't see this as a no-fault situation. All the author was asked for was a detour of a few meters. Turning that down is one thing. Walking into the shot instead isn't an honest mistake, and it isn't just two people wanting different things either.",
+      "Bella": "To me, the author is at fault. Calling it nobody's fault misses how the crew was affected. Someone was putting effort into that video, and the author walking through the shot likely left them frustrated and set back. Spoiling someone's work because you felt slighted goes past a clash of preferences into being unkind.",
+      "Nathan": "As I read it, the author is at fault. Saying no one is at fault ignores the order of events. The author lists two reasons for being annoyed, and then says those reasons are why they walked in front of the camera. That sequence shows a deliberate decision, so it can't be treated as an honest mistake.",
+      "Zoe": "I think the author is at fault, and saying no one is at fault overlooks the post's own title. The title itself says the author ruined someone's filming, so the author knew the effect of what they did. Ruining something on purpose crosses a line, even if both sides just wanted to use the same pavement.",
+      "Mario": "My take is that the author is at fault. Saying no one is at fault treats refusing and spoiling as the same thing. The author was entitled to refuse the detour and keep walking normally. Deliberately putting themselves in front of the camera is different from refusing, because it goes beyond protecting the author's own space to spoiling the crew's work."
         },
       },
     },
@@ -222,7 +222,7 @@ const FACTUAL_LISTS = {
         ],
         cons: [
           { agents: ["Cody", "Bella"], text: "Blaming both sides counts the cyclist riding on the bridge. That is minor compared with the author deliberately blocking him to prove a point. Irritation after being blocked on purpose is a normal reaction." },
-          { agents: ["Bella"], text: "Blaming both sides puts some blame on the cyclist. The author states that many people ride across, and he was likely trying to get somewhere. Being stopped and talked down to caused real frustration." },
+          { agents: ["Bella"], text: "Blaming both sides treats the cyclist as partly at fault. The author states that many people ride across, and he was likely trying to get somewhere. Being stopped and talked down to caused real frustration." },
           { agents: ["Zoe"], text: "Blaming both sides treats the cyclist's swearing as the main problem. The author had decided in advance not to move for bikes, so the blocking was intentional." },
         ],
       },
