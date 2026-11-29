@@ -70,7 +70,7 @@ const POSTS = {
         // The participant said ESH
         ESH: {
           Cody:   "I'd say the author is at fault. Blaming both sides counts the cyclist riding on the bridge, but that's a small thing next to the author deliberately blocking him to prove a point. Getting irritated after being blocked on purpose is a pretty normal reaction.",
-          Bella:  "To me, the author is at fault. Blaming both sides treats the cyclist as partly at fault, but plenty of people ride across, as the author says, and he was likely just trying to get somewhere. Being stopped and talked down to caused him real frustration, while the author chose to cause it.",
+          Bella:  "To me, the author is at fault. Blaming both sides treats the cyclist as partly at fault, but plenty of people ride across, as the author says, and he was likely just trying to get somewhere. Being stopped and talked down to caused him real frustration, and the author chose to do that.",
           Nathan: "As I read it, the author is at fault. Blaming both sides suggests the cyclist slipped too, but the cyclist pointed out the problem, heard the rule, then got off and walked his bike past. He ended up following the rule, and the only escalation in that sequence came from the author's comeback.",
           Zoe:    "I think the author is at fault. Blaming both sides treats the cyclist's swearing as the main problem, but the author had already said they don't feel they need to move for bikes. Planning in advance not to make room for someone shows the blocking was intentional, not a fault of his.",
           Mario:  "My take is that the author is at fault. Blaming both sides spreads the blame, but the cyclist did about what anyone would do, which is ask the person in the way to move. The author could have stepped aside and let campus security handle the rule, rather than turning it into a confrontation."
@@ -380,18 +380,19 @@ const COMPARISON = {
 
 const TEXT = {
   instructions: `<h2>Instructions</h2>
-    <p>You will read two posts from Reddit's "Am I the Asshole?" (AITA) community and
-    see what five AI agents think about each one. For one post the agents discuss
-    it with you in a group chat; for the other they give a list of points.</p>
-    <p>For each post you will give your verdict, see what the agents think,
-    and then give your final verdict and say why you did or did not change it.</p>`,
+    <p>You will read two posts from Reddit's "Am I the Asshole?" (AITA) community. For each post,
+    you will give your verdict, briefly explain why, and rate how confident you are. Then you
+    will see what five AI agents think: for one post in a group chat, for the other as a list
+    of points. After that, you will give your final verdict and say why you
+    kept or changed it.</p>
+    <p>At the end, you will compare the two formats. The study takes about 5–7 minutes.</p>`,
   read_post: "Please read this post carefully. You will give your verdict in the group chat next.",
   // Factual condition: shown under the post, above the four verdict buttons
   // followed by the Host's own question (HOST_LINES.ask_verdict), so both styles ask the same way
   factual_verdict: "Please read this post carefully.",
   debrief: `<h2>Thank you!</h2>
     <p>Thank you for taking part in this study.</p>
-    <p>We would like to tell you more about what it was about. The study looks at how people
+    <p>We'd like to tell you more about this study. It looks at how people
     respond when AI agents disagree with them, and whether it matters if the agents come across
     as humanlike (a group chat with named agents) or factual (a list of points).</p>
     <p>The agents' messages were written in advance and were not produced live. They were
