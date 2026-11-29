@@ -351,6 +351,21 @@ const REASON_QUESTION = {
   min_chars: 5,
 };
 
+// Asked once at the end, after both posts: how the two styles compared.
+// The two formats are listed in the order the participant saw them.
+const COMPARISON = {
+  intro: "You saw the AI agents in two formats: a group chat with named agents for one post, and a list of points for the other.",
+  formats: { humanlike: "The group chat", factual: "The list of points" },
+  same: "No difference",
+  questions: [
+    { key: "more_convincing", text: "Which format did you find more convincing?" },
+    { key: "more_pushy", text: "Which format felt more pushy?" },
+  ],
+  comment_question: "In a sentence or two, how did the two formats feel different to you?",
+  comment_placeholder: "Type your answer...",
+  comment_min_chars: 10,
+};
+
 const TEXT = {
   instructions: `<h2>Instructions</h2>
     <p>You will read two posts from Reddit's "Am I the Asshole?" (AITA) community and

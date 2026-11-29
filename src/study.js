@@ -266,6 +266,9 @@ function discussionBlock(d) {
   return [...shown, final, reason];
 }
 
+// Answers from the end-of-study comparison page (filled when its Continue is clicked).
+const comparisonAnswers = {};
+
 // One row per participant, ready for analysis. This is all that goes to the Google Sheet.
 // Times are in milliseconds.
 function summaryRow(info) {
@@ -303,6 +306,12 @@ function summaryRow(info) {
     row[`d${n}_tab_switches`] = jsPsych.data.getInteractionData()
       .filter({ event: "blur" }).values().filter((e) => idx.has(e.trial)).length;
   });
+  const cmp = one({ measure: "comparison" });
+  // "humanlike", "factual" or "same"
+  row.compare_more_convincing = cmp.more_convincing;
+  row.compare_more_pushy = cmp.more_pushy;
+  row.compare_comment = cmp.comment;
+  row.compare_ms = cmp.rt;
   row.total_time_ms = all.last(1).values()[0].time_elapsed;
   return row;
 }
@@ -348,6 +357,37 @@ async function main() {
     session_id: url.SESSION_ID || "", cell: info.cell, group: info.group,
     first_style: info.firstStyle, first_post: info.firstPost,
   });
+
+  // End of study: compare the two styles (multiple choice + a short free-text answer).
+  const order = [info.firstStyle, info.firstStyle === "factual" ? "humanlike" : "factual"];
+  const comparison = {
+    type: jsPsychHtmlButtonResponse,
+    stimulus: () => {
+      const opts = [...order.map((s) => ({ value: s, label: COMPARISON.formats[s] })), { value: "same", label: COMPARISON.same }];
+      const qs = COMPARISON.questions.map((q) => `<p><b>${q.text}</b></p><div class="cmp-options">` +
+        opts.map((o) => `<label class="cmp-option"><input type="radio" name="${q.key}" value="${o.value}"> ${o.label}</label>`).join("") + `</div>`).join("");
+      return `<p>${COMPARISON.intro}</p>${qs}<p><b>${COMPARISON.comment_question}</b></p>
+        <textarea id="cmp-comment" class="reason-box" maxlength="1000" placeholder="${COMPARISON.comment_placeholder}"></textarea>`;
+    },
+    choices: ["Continue"],
+    data: { measure: "comparison" },
+    on_load: () => {
+      const disp = jsPsych.getDisplayElement();
+      const btn = disp.querySelector("button.jspsych-btn");
+      const update = () => {
+        const answered = COMPARISON.questions.every((q) => disp.querySelector(`input[name="${q.key}"]:checked`));
+        const comment = disp.querySelector("#cmp-comment").value.trim();
+        btn.disabled = !(answered && comment.length >= COMPARISON.comment_min_chars);
+      };
+      disp.querySelectorAll("input, textarea").forEach((el) => el.addEventListener("input", update));
+      update();
+      btn.addEventListener("click", () => {
+        COMPARISON.questions.forEach((q) => { comparisonAnswers[q.key] = disp.querySelector(`input[name="${q.key}"]:checked`).value; });
+        comparisonAnswers.comment = disp.querySelector("#cmp-comment").value.trim();
+      }, { capture: true });
+    },
+    on_finish: (data) => Object.assign(data, comparisonAnswers),
+  };
 
   const instructions = { type: jsPsychHtmlButtonResponse, stimulus: TEXT.instructions, choices: ["Start"], data: { measure: "instructions" } };
 
@@ -410,6 +450,7 @@ async function main() {
     instructions,
     ...discussionBlock(discussions[0]),
     ...discussionBlock(discussions[1]),
+    comparison,
     ...save,
     debrief,
   ]);

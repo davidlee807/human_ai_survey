@@ -33,7 +33,7 @@ To test a specific cell, add `?cell=3` to the URL.
 
 ## Flow
 
-Instructions → for each post: humanlike: read the post → chat (Host asks the verdict, buttons, then "Why do you think so?", typed); factual: post with verdict buttons (same question as the Host) → "Why do you think so?" page (same question as the Host) → pros/cons page; then → final verdict → "Why did you change / keep your verdict?" (free text, required) → save data → thank-you page → redirect to Prolific.
+Instructions → for each post: humanlike: read the post → chat (Host asks the verdict, buttons, then "Why do you think so?", typed); factual: post with verdict buttons (same question as the Host) → "Why do you think so?" page (same question as the Host) → pros/cons page; then → final verdict → "Why did you change / keep your verdict?" (free text, required); after both posts → comparison page (which format was more convincing, which felt more pushy, how they differed) → save data → thank-you page → redirect to Prolific.
 
 Because the verdict labels are written out, there is no reminder key at the top of the page any more (set `TEXT.verdict_key` to show one again).
 
@@ -55,7 +55,7 @@ The URL only lets the page add rows and ask for a cell; it can't read your Sheet
 
 ## Data
 
-One row per participant (the `summary` tab of the Google Sheet): `cell`, `group` (`factual_first` or `humanlike_first`), `first_style`, `first_post`, and for each discussion (`d1_`, `d2_`): `post`, `style`, `initial`, `agent_verdict`, `final`, `changed` (final verdict is the one the agents argued), `verdict_changed` (any change of verdict), `initial_reason` (why they chose their first verdict, asked before the agents: in the chat for humanlike, on its own page for factual), `initial_reason_ms` (factual only; for humanlike it is inside `agents_ms`), `reason` (why they changed or kept it), and the times in ms `read_post_ms` (factual: includes giving the verdict), `agents_ms` (time on the chat or the pros/cons page), `final_verdict_ms`, `reason_ms`, plus `tab_switches`. Also `instructions_ms`, `total_time_ms`, `started_at` (page opened), `finished_at` and `is_mobile`.
+One row per participant (the `summary` tab of the Google Sheet): `cell`, `group` (`factual_first` or `humanlike_first`), `first_style`, `first_post`, and for each discussion (`d1_`, `d2_`): `post`, `style`, `initial`, `agent_verdict`, `final`, `changed` (final verdict is the one the agents argued), `verdict_changed` (any change of verdict), `initial_reason` (why they chose their first verdict, asked before the agents: in the chat for humanlike, on its own page for factual), `initial_reason_ms` (factual only; for humanlike it is inside `agents_ms`), `reason` (why they changed or kept it), and the times in ms `read_post_ms` (factual: includes giving the verdict), `agents_ms` (time on the chat or the pros/cons page), `final_verdict_ms`, `reason_ms`, plus `tab_switches`. Also, from the comparison page at the end, `compare_more_convincing` and `compare_more_pushy` (`humanlike`, `factual` or `same`), `compare_comment` (free text) and `compare_ms`; and `instructions_ms`, `total_time_ms`, `started_at` (page opened), `finished_at` and `is_mobile`.
 
 For testing without the Sheet, clear `GOOGLE_SHEETS_URL` and add `?download=1` to the URL to download the data at the end.
 

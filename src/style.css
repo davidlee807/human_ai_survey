@@ -61,3 +61,7 @@ body { background: #f4f4f2; }
 .factual .fl-title { font-weight: 700; font-size: 15px; border-bottom: 1px solid #ccc; padding-bottom: 6px; margin-bottom: 8px; }
 .factual .gen-wait { visibility: hidden; }
 .factual .gen-now::after { content: "▌"; animation: blink 1s steps(1) infinite; margin-left: 1px; }
+
+/* End-of-study comparison page */
+.cmp-options { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px 8px; }
+.cmp-option { cursor: pointer; }
