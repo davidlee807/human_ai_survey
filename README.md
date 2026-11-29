@@ -7,7 +7,7 @@ Open `index.html` in a browser to try it. All libraries are in `lib/`, so it nee
 - `src/content.js`: the two AITA posts, the agents' self-introductions and the Host's opening lines (`INTRO_LINES`), the five agents' humanlike messages (`agent_messages[agent verdict][participant verdict][agent]`), the factual pros/cons lists (`FACTUAL_LISTS[post][agent verdict][participant verdict]`), the Host lines, the "why did you change / keep your verdict" question (`REASON_QUESTION`), and the debrief text. There is no consent page (pilot only). Search for `[PLACEHOLDER]`.
 - `src/config.js`: the Google Sheets URL, your Prolific completion code, and the typing speed.
 
-Participants choose from four verdicts, shown as plain labels: "The author is at fault" (saved as `YTA`), "The other party is at fault" (`NTA`), "Both sides are at fault" (`ESH`) and "No one is at fault" (`NAH`). The data keeps the Reddit codes. The labels are in `VERDICTS` in `src/content.js`, and the agents' messages use the same wording (and say "the author" rather than "OP"). The agents always argue against the participant's first verdict on that post: YTA gets NTA, NTA gets YTA, and ESH or NAH gets YTA or NTA at random (50/50).
+Participants choose from four verdicts, shown as plain labels: "The author is at fault" (saved as `YTA`), "The author is not at fault" (`NTA`), "Both sides are at fault" (`ESH`) and "No one is at fault" (`NAH`). The data keeps the Reddit codes. The labels are in `VERDICTS` in `src/content.js`, and the agents' messages use the same wording (and say "the author" rather than "OP"). The agents always argue against the participant's first verdict on that post: YTA gets NTA, NTA gets YTA, and ESH or NAH gets YTA or NTA at random (50/50).
 
 ## Conditions (within subjects)
 
