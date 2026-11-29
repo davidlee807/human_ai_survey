@@ -16,7 +16,7 @@ Every participant reads both posts and sees both agent styles, one per post. The
 | Style | Chat after the participant's verdict |
 |---|---|
 | humanlike | No introductions. The Host asks for the verdict (buttons), then asks why and the participant types a reason, then the Host line, then the 5 named agents each post their message. The 2nd and 4th open with "I agree with <previous agent>." |
-| factual | No chat and no Host. The post is shown with the four verdict buttons under it. Then a separate page (not a chat) shows the agents' analysis: the agents' verdict (5/5), PROS (points for the agents' verdict) and CONS (points against the participant's verdict), each point marked with the agents that agree with it (Agent 1 to 5). The list types itself out line by line, as if generated (about 4–5 s; speed in `CONFIG.LIST_TYPING`), and Continue unlocks when it is done. |
+| factual | Same chat window and the same Host questions (verdict, reason, confidence). Then the Host says "Five AI agents analyzed this post. Here is their combined analysis." and one "AI agents' analysis" message shows the agents' verdict (5/5), the points for it and the points against the participant's verdict, each marked with the agents that agree with it (Agent 1 to 5). No names, no intros. The message types itself out line by line, as if generated (speed in `CONFIG.LIST_TYPING`), and Continue unlocks when it is done. |
 
 Each factual point is one agent's humanlike message, and the 2nd and 4th agents are also listed on the point of the agent before them, matching "I agree with …" in the humanlike chat.
 
@@ -33,7 +33,7 @@ To test a specific cell, add `?cell=3` to the URL.
 
 ## Flow
 
-Instructions → for each post: humanlike: read the post → chat (Host asks the verdict, buttons, then "Why do you think so?", typed); factual: post with verdict buttons (same question as the Host) → "Why do you think so?" page (same question as the Host) → pros/cons page; then → final verdict → "Why did you change / keep your verdict?" (free text, required); after both posts → comparison page (which format was more convincing, which they would rather use, why) → save data → thank-you page → redirect to Prolific.
+Instructions → for each post (both styles): read the post → chat (Host asks the verdict with buttons, "Why do you think so?" typed, confidence 1–7 buttons, then the agents' messages or the analysis message) → final verdict → "Why did you change / keep your verdict?" (free text, required); after both posts → comparison page (which format was more convincing, which they would rather use, why) → save data → thank-you page → redirect to Prolific.
 
 Because the verdict labels are written out, there is no reminder key at the top of the page any more (set `TEXT.verdict_key` to show one again).
 
@@ -55,7 +55,7 @@ The URL only lets the page add rows and ask for a cell; it can't read your Sheet
 
 ## Data
 
-One row per participant (the `summary` tab of the Google Sheet): `cell`, `group` (`factual_first` or `humanlike_first`), `first_style`, `first_post`, and for each discussion (`d1_`, `d2_`): `post`, `style`, `initial`, `agent_verdict`, `final`, `changed` (final verdict is the one the agents argued), `verdict_changed` (any change of verdict), `initial_reason` (why they chose their first verdict, asked before the agents: in the chat for humanlike, on its own page for factual), `initial_reason_ms` (factual only; for humanlike it is inside `agents_ms`), `initial_confidence` (1-7, right after the first verdict, before the agents: in the chat for humanlike, on the reason page for factual), `final_confidence` (1-7, with the "why did you change / keep" question), `reason` (why they changed or kept it), and the times in ms `read_post_ms` (factual: includes giving the verdict), `agents_ms` (time on the chat or the pros/cons page), `final_verdict_ms`, `reason_ms`, plus `tab_switches`. Also, from the comparison page at the end, `compare_more_convincing` and `compare_preferred` (`humanlike`, `factual` or `same`), `compare_comment` (free text) and `compare_ms`; and `instructions_ms`, `total_time_ms`, `started_at` (page opened), `finished_at` and `is_mobile`.
+One row per participant (the `summary` tab of the Google Sheet): `cell`, `group` (`factual_first` or `humanlike_first`), `first_style`, `first_post`, and for each discussion (`d1_`, `d2_`): `post`, `style`, `initial`, `agent_verdict`, `final`, `changed` (final verdict is the one the agents argued), `verdict_changed` (any change of verdict), `initial_reason` (why they chose their first verdict, typed in the chat before the agents), `initial_confidence` (1-7, in the chat before the agents), `final_confidence` (1-7, with the "why did you change / keep" question), `reason` (why they changed or kept it), and the times in ms `read_post_ms`, `agents_ms` (time in the chat, including the questions), `final_verdict_ms`, `reason_ms`, plus `tab_switches`. Also, from the comparison page at the end, `compare_more_convincing` and `compare_preferred` (`humanlike`, `factual` or `same`), `compare_comment` (free text) and `compare_ms`; and `instructions_ms`, `total_time_ms`, `started_at` (page opened), `finished_at` and `is_mobile`.
 
 For testing without the Sheet, clear `GOOGLE_SHEETS_URL` and add `?download=1` to the URL to download the data at the end.
 

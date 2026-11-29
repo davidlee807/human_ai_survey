@@ -13,7 +13,8 @@ var jsPsychChat = (function (jspsych) {
       context_label: { type: jspsych.ParameterType.STRING, default: "Show the post again" },
       // Steps played in order. Each step is one of:
       //   { name, color, role: "host" | "agent" | "system", text, html }  a message
-      //                       (html, if given, is shown instead of text; text is what gets logged)
+      //                       (html, if given, is shown instead of text; text is what gets logged;
+      //                        render(el, done, scroll), if given, animates it before the chat goes on)
       //   { input: "text", key, placeholder, min_chars, max_chars }     participant types a reply
       //   { input: "choice", key, choices: [{ label, value, say }], compact }  participant clicks a button
       //                       (compact: small buttons in one row, e.g. a 1-7 scale)
@@ -114,7 +115,9 @@ var jsPsychChat = (function (jspsych) {
           if (m.html) textEl.innerHTML = m.html;
           else textEl.textContent = m.text;
           scroll();
-          later(next, t.pause_after_message);
+          // render(el, done, scroll): animates the message (e.g. typed out) and calls done when finished
+          if (m.render) m.render(textEl, () => { scroll(); later(next, t.pause_after_message); }, scroll);
+          else later(next, t.pause_after_message);
         }, indicator);
       };
 
