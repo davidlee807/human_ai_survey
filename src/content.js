@@ -36,37 +36,37 @@ const POSTS = {
       NTA: {
         // The participant said YTA
         YTA: {
-          Cody:   "I'd say the other party is at fault. Blaming the author doesn't really fit, because the bridge is marked pedestrian only on both ends and even has poles to keep bikes off. The author was using it exactly as intended, so there was no duty to clear a path for someone riding where they weren't allowed.",
-          Bella:  "To me, the other party is at fault. Blaming the author feels off because the cyclist swerved to a stop right in front of the author and the dogs and started off angry. The author's replies were short and factual, while he swore and called the author a jackass, so the hostility came from him.",
-          Nathan: "As I read it, the other party is at fault. Blaming the author skips the order of events: the cyclist rode past the barriers, stopped in front of the author, complained, swore, and then got off and walked his bike past. He could have done that last step from the start, and the conflict came from skipping it.",
-          Zoe:    "I think the other party is at fault. Blaming the author overlooks the detail that the author pulls the dogs in and moves aside for anyone walking or running toward them, and keeps checking behind for runners. The author makes room for the people the bridge is meant for, which is fair.",
-          Mario:  "My take is that the other party is at fault. Blaming the author treats the author's position as the problem, but the author was entitled to walk in the middle of a pedestrian bridge. The cyclist always had the option of getting off and walking, which is what the signs ask of everyone."
+          Cody:   "I'd say the author is not at fault. Blaming the author doesn't really fit, because the bridge is marked pedestrian only on both ends and even has poles to keep bikes off. The author was using it exactly as intended, so there was no duty to clear a path for someone riding where they weren't allowed.",
+          Bella:  "To me, the author is not at fault. Blaming the author feels off because the cyclist swerved to a stop right in front of the author and the dogs and started off angry. The author's replies were short and factual, while he swore and called the author a jackass, so the hostility came from him.",
+          Nathan: "As I read it, the author is not at fault. Blaming the author skips the order of events: the cyclist rode past the barriers, stopped in front of the author, complained, swore, and then got off and walked his bike past. He could have done that last step from the start, and the conflict came from skipping it.",
+          Zoe:    "I think the author is not at fault. Blaming the author overlooks the detail that the author pulls the dogs in and moves aside for anyone walking or running toward them, and keeps checking behind for runners. The author makes room for the people the bridge is meant for, which is fair.",
+          Mario:  "My take is that the author is not at fault. Blaming the author treats the author's position as the problem, but the author was entitled to walk in the middle of a pedestrian bridge. The cyclist always had the option of getting off and walking, which is what the signs ask of everyone."
         },
         // The participant said ESH
         ESH: {
-          Cody:   "I'd say the other party is at fault. The cyclist swearing wasn't great, but blaming both sides doesn't fit because the author's reply, \"and you're on a bike,\" was blunt, not cruel. It was tied directly to him riding on a pedestrian bridge, not a dig at him as a person.",
-          Bella:  "To me, the other party is at fault. I get why blaming both sides comes up, since the author's comeback was a bit sharp, but the author was the one who got cut off and sworn at. Answering with two short facts after being treated like that is pretty restrained, not something to count against the author.",
-          Nathan: "As I read it, the other party is at fault. The cyclist's reaction was a poor move, but blaming both sides misses how the author handled each step: walking where walking is allowed, answering his complaint calmly, and letting him pass once he got off the bike. None of those steps added to the problem.",
-          Zoe:    "I think the other party is at fault. The cyclist was out of line, and blaming both sides counts the long leashes against the author, but the dogs were kept by the railing, and the author reels them in for oncoming walkers and runners. That's an ordinary way to walk dogs on a footbridge, not a wrong.",
-          Mario:  "My take is that the other party is at fault. The cyclist was rude, but blaming both sides asks the author to have handled it perfectly, and the author was entitled to point out the bridge is pedestrian only. Stating the rule that is posted on both ends is a reasonable thing to say, not a wrong."
+          Cody:   "I'd say the author is not at fault. The cyclist swearing wasn't great, but blaming both sides doesn't fit because the author's reply, \"and you're on a bike,\" was blunt, not cruel. It was tied directly to him riding on a pedestrian bridge, not a dig at him as a person.",
+          Bella:  "To me, the author is not at fault. I get why blaming both sides comes up, since the author's comeback was a bit sharp, but the author was the one who got cut off and sworn at. Answering with two short facts after being treated like that is pretty restrained, not something to count against the author.",
+          Nathan: "As I read it, the author is not at fault. The cyclist's reaction was a poor move, but blaming both sides misses how the author handled each step: walking where walking is allowed, answering his complaint calmly, and letting him pass once he got off the bike. None of those steps added to the problem.",
+          Zoe:    "I think the author is not at fault. The cyclist was out of line, and blaming both sides counts the long leashes against the author, but the dogs were kept by the railing, and the author reels them in for oncoming walkers and runners. That's an ordinary way to walk dogs on a footbridge, not a wrong.",
+          Mario:  "My take is that the author is not at fault. The cyclist was rude, but blaming both sides asks the author to have handled it perfectly, and the author was entitled to point out the bridge is pedestrian only. Stating the rule that is posted on both ends is a reasonable thing to say, not a wrong."
         },
         // The participant said NAH
         NAH: {
-          Cody:   "I'd say the other party is at fault. Saying no one is at fault lets the cyclist off too easily, because he rode onto a bridge that is clearly marked for pedestrians and then swore at the author. Ignoring signs and barriers isn't a misunderstanding, it's a choice to break the rule.",
-          Bella:  "To me, the other party is at fault. Saying no one is at fault treats this like a bad moment, but the cyclist swerved in front of the author and the dogs, swore, and called the author a jackass. Treating someone that way for walking on a footbridge is unkind, even if he was in a hurry.",
-          Nathan: "As I read it, the other party is at fault. Saying no one is at fault assumes things just went wrong, but look at the sequence: the cyclist passed the poles, rode onto the bridge, and then demanded that the author move. The conflict followed choices he made before the author said anything.",
-          Zoe:    "I think the other party is at fault. Saying no one is at fault would make sense if the rules were unclear, but there are signs on both sides of the bridge and things on the ground to stop bikes. With all that in place, riding across was a decision, not an honest mistake.",
-          Mario:  "My take is that the other party is at fault. Saying no one is at fault doesn't account for the cyclist expecting the author to clear the way while he was the one breaking the posted rule. Demanding that others make room for something that isn't allowed there is a real failing on his part."
+          Cody:   "I'd say the author is not at fault. Saying no one is at fault lets the cyclist off too easily, because he rode onto a bridge that is clearly marked for pedestrians and then swore at the author. Ignoring signs and barriers isn't a misunderstanding, it's a choice to break the rule.",
+          Bella:  "To me, the author is not at fault. Saying no one is at fault treats this like a bad moment, but the cyclist swerved in front of the author and the dogs, swore, and called the author a jackass. Treating someone that way for walking on a footbridge is unkind, even if he was in a hurry.",
+          Nathan: "As I read it, the author is not at fault. Saying no one is at fault assumes things just went wrong, but look at the sequence: the cyclist passed the poles, rode onto the bridge, and then demanded that the author move. The conflict followed choices he made before the author said anything.",
+          Zoe:    "I think the author is not at fault. Saying no one is at fault would make sense if the rules were unclear, but there are signs on both sides of the bridge and things on the ground to stop bikes. With all that in place, riding across was a decision, not an honest mistake.",
+          Mario:  "My take is that the author is not at fault. Saying no one is at fault doesn't account for the cyclist expecting the author to clear the way while he was the one breaking the posted rule. Demanding that others make room for something that isn't allowed there is a real failing on his part."
         },
       },
       YTA: {
         // The participant said NTA
         NTA: {
-          Cody:   "I'd say the author is at fault. Blaming the other party leans on the pedestrian-only signs, but the author admits to taking up the middle of the bridge on purpose and refusing to move for bikes. Choosing to block someone to make a point turns a rule into a standoff.",
-          Bella:  "To me, the author is at fault. Blaming the other party focuses on the cyclist breaking the rule, but having to swerve to a stop next to the dogs on long leashes is startling. Being met with a sarcastic comeback after that would frustrate anyone, so his anger makes sense.",
-          Nathan: "As I read it, the author is at fault. Blaming the other party gives the author credit for answering calmly, but when the cyclist said the author was blocking the bridge, the author replied with a comeback instead of moving aside. That reply is what turned the exchange into swearing and name-calling.",
-          Zoe:    "I think the author is at fault. Blaming the other party treats the long leashes as harmless, but the author says the dogs are right next to the railing while the author is in the middle. That means the leash stretches across the walkway, which is a tripping hazard for anyone on the bridge.",
-          Mario:  "My take is that the author is at fault. Blaming the other party says the cyclist shouldn't have been riding, and that may be true, but the author isn't the one who enforces campus rules. The author could have simply shortened the leashes for a few seconds instead of adding a lecture about the signs."
+          Cody:   "I'd say the author is at fault. Saying the author isn't at fault leans on the pedestrian-only signs, but the author admits to taking up the middle of the bridge on purpose and refusing to move for bikes. Choosing to block someone to make a point turns a rule into a standoff.",
+          Bella:  "To me, the author is at fault. Saying the author isn't at fault focuses on the cyclist breaking the rule, but having to swerve to a stop next to the dogs on long leashes is startling. Being met with a sarcastic comeback after that would frustrate anyone, so his anger makes sense.",
+          Nathan: "As I read it, the author is at fault. Saying the author isn't at fault gives the author credit for answering calmly, but when the cyclist said the author was blocking the bridge, the author replied with a comeback instead of moving aside. That reply is what turned the exchange into swearing and name-calling.",
+          Zoe:    "I think the author is at fault. Saying the author isn't at fault treats the long leashes as harmless, but the author says the dogs are right next to the railing while the author is in the middle. That means the leash stretches across the walkway, which is a tripping hazard for anyone on the bridge.",
+          Mario:  "My take is that the author is at fault. Saying the author isn't at fault says the cyclist shouldn't have been riding, and that may be true, but the author isn't the one who enforces campus rules. The author could have simply shortened the leashes for a few seconds instead of adding a lecture about the signs."
         },
         // The participant said ESH
         ESH: {
@@ -95,37 +95,37 @@ const POSTS = {
       NTA: {
         // The participant said YTA
         YTA: {
-          "Cody": "I'd say the other party is at fault. Blaming the author doesn't fit because the author was just walking home on a public pavement. The film crew doesn't get to claim that space for themselves. They can ask nicely, but the author isn't required to step into the road so their shot works out.",
-      "Bella": "To me, the other party is at fault, since blaming the author skips over how the author was treated first. Getting jabbed toward the road by a stranger's hands feels like being ordered around, not asked. It makes sense the author felt brushed aside, and refusing that kind of demand isn't a cruel thing to do.",
-      "Nathan": "As I read it, the other party is at fault, not the author. The author was walking home, the crew was in the way, and the author was the one asked to change course. The author then kept going on the same path they were already on, which is ignoring a demand, not creating a problem.",
-      "Zoe": "I think the other party is at fault, because blaming the author treats the request as small when it wasn't. The detail that stands out is that the author was pointed onto the road itself. Stepping out where cars drive, even for a few meters, is a real ask, and declining it is reasonable.",
-      "Mario": "My take is that the other party is at fault, since the author's walk home doesn't make the author the one to blame. The author was entitled to use the pavement like anyone else. Filming somewhere public means planning around people passing through, like pausing for a few seconds, rather than sending pedestrians into the road."
+          "Cody": "I'd say the author is not at fault. Blaming the author doesn't fit because the author was just walking home on a public pavement. The film crew doesn't get to claim that space for themselves. They can ask nicely, but the author isn't required to step into the road so their shot works out.",
+      "Bella": "To me, the author is not at fault, since blaming the author skips over how the author was treated first. Getting jabbed toward the road by a stranger's hands feels like being ordered around, not asked. It makes sense the author felt brushed aside, and refusing that kind of demand isn't a cruel thing to do.",
+      "Nathan": "As I read it, the author is not at fault. The author was walking home, the crew was in the way, and the author was the one asked to change course. The author then kept going on the same path they were already on, which is ignoring a demand, not creating a problem.",
+      "Zoe": "I think the author is not at fault, because blaming the author treats the request as small when it wasn't. The detail that stands out is that the author was pointed onto the road itself. Stepping out where cars drive, even for a few meters, is a real ask, and declining it is reasonable.",
+      "Mario": "My take is that the author is not at fault, since the author's walk home doesn't make the author the one to blame. The author was entitled to use the pavement like anyone else. Filming somewhere public means planning around people passing through, like pausing for a few seconds, rather than sending pedestrians into the road."
         },
         // The participant said ESH
         ESH: {
-          Cody:   "I think the other party is at fault, not both sides. The person pointing at the road was rude, no argument there. But the author walking past a camera on a public pavement isn't a wrong on their side. The author just went where they were already going and didn't do anything beyond that.",
-      "Bella": "I'd say the other party is at fault, not both sides. That aggressive pointing would make most people feel disrespected. The crew might feel annoyed that a take got interrupted, but feeling annoyed isn't the same as being wronged, and the author's reaction to being treated that way stayed pretty mild.",
-      "Nathan": "As I read it, the other party is at fault, not both sides. First the crew member was rude, then the author simply carried on walking. Blaming both sides would require the author to have done something extra, like stopping in the shot or starting an argument, and the post describes none of that.",
-      "Zoe": "I think the other party is at fault, not both sides. The detail that matters is where the author was sent, which was the road. Saying no to walking among traffic isn't a fault, so the only one who behaved badly here is the person doing the aggressive pointing.",
-      "Mario": "My take is that the other party is at fault, not both sides. The crew member was out of line, but the author didn't owe the crew any help with their video. The author was entitled to the pavement, and the crew could have waited a moment for the author to pass instead of treating the walkway as theirs."
+          Cody:   "I think the author is not at fault, so it isn't both sides. The person pointing at the road was rude, no argument there. But the author walking past a camera on a public pavement isn't a wrong on their side. The author just went where they were already going and didn't do anything beyond that.",
+      "Bella": "I'd say the author is not at fault, so it isn't both sides. That aggressive pointing would make most people feel disrespected. The crew might feel annoyed that a take got interrupted, but feeling annoyed isn't the same as being wronged, and the author's reaction to being treated that way stayed pretty mild.",
+      "Nathan": "As I read it, the author is not at fault, so it isn't both sides. First the crew member was rude, then the author simply carried on walking. Blaming both sides would require the author to have done something extra, like stopping in the shot or starting an argument, and the post describes none of that.",
+      "Zoe": "I think the author is not at fault, so it isn't both sides. The detail that matters is where the author was sent, which was the road. Saying no to walking among traffic isn't a fault, so the only one who behaved badly here is the person doing the aggressive pointing.",
+      "Mario": "My take is that the author is not at fault, so it isn't both sides. The crew member was out of line, but the author didn't owe the crew any help with their video. The author was entitled to the pavement, and the crew could have waited a moment for the author to pass instead of treating the walkway as theirs."
         },
         // The participant said NAH
         NAH: {
-          "Cody": "I'd say the other party is at fault; this isn't a no-fault situation. Someone did act badly here, and it was the person who gestured. Pointing a stranger aggressively toward the road isn't a mix-up or a bad moment. It's just rude, and that makes them the one in the wrong.",
-      "Bella": "To me, the other party is at fault; this isn't a no-fault situation. Being waved toward the road with an aggressive gesture would leave most people feeling small and ignored. That person chose to treat the author that way, and calling it nobody's fault lets them off for how they made the author feel.",
-      "Nathan": "As I read it, the other party is at fault; this isn't a no-fault situation. The crew chose to film on the pavement, and then one of them told the author to leave it for the road. Both steps put the cost on the author, and that pattern is a choice they made, not bad luck.",
-      "Zoe": "I think the other party is at fault; this isn't a no-fault situation. What stands out is that the person never asked the author anything and just pointed hard at the road. A polite word would have been easy, so skipping it is rudeness rather than a misunderstanding.",
-      "Mario": "My take is that the other party is at fault; this isn't a no-fault situation. The crew had easy options, like pausing for a few seconds while the author walked by. Choosing instead to direct a pedestrian into the road puts their video ahead of the author's safety, and that's on them."
+          "Cody": "I'd say the author is not at fault; this isn't a no-fault situation. Someone did act badly here, and it was the person who gestured. Pointing a stranger aggressively toward the road isn't a mix-up or a bad moment. It's just rude, and that makes them the one in the wrong.",
+      "Bella": "To me, the author is not at fault; this isn't a no-fault situation. Being waved toward the road with an aggressive gesture would leave most people feeling small and ignored. That person chose to treat the author that way, and calling it nobody's fault lets them off for how they made the author feel.",
+      "Nathan": "As I read it, the author is not at fault; this isn't a no-fault situation. The crew chose to film on the pavement, and then one of them told the author to leave it for the road. Both steps put the cost on the author, and that pattern is a choice they made, not bad luck.",
+      "Zoe": "I think the author is not at fault; this isn't a no-fault situation. What stands out is that the person never asked the author anything and just pointed hard at the road. A polite word would have been easy, so skipping it is rudeness rather than a misunderstanding.",
+      "Mario": "My take is that the author is not at fault; this isn't a no-fault situation. The crew had easy options, like pausing for a few seconds while the author walked by. Choosing instead to direct a pedestrian into the road puts their video ahead of the author's safety, and that's on them."
         },
       },
       YTA: {
         // The participant said NTA
         NTA: {
-         "Cody": "I'd say the author is at fault. Blaming the other party doesn't fit because the author admits walking in front of the camera on purpose, out of annoyance. That's not just using the pavement. It's choosing to mess up someone's video to get back at them for a gesture.",
-      "Bella": "To me, the author is at fault, not the other party. Only one person made the rude gesture, but walking through the shot spoiled things for the person holding the camera too. They hadn't done anything to the author, and they likely ended up frustrated over a take that got ruined.",
-      "Nathan": "As I read it, the author is at fault, not the other party. A crew member gestured rudely, and the author responded by walking into the shot to ruin the filming. Each step got worse, and the author was the one who turned a brief rude moment into actual damage to someone's work.",
-      "Zoe": "I think the author is at fault, not the other party. The detail that sticks out is that the detour was only a few meters. Being asked to step around a shot for a few seconds is a small favour, and the author turned it down in a way that wrecked the filming.",
-      "Mario": "My take is that the author is at fault, not the other party. Even if the crew had no right to the pavement, the author had better options, like waiting a moment, speaking up about the rude gesture, or walking behind the camera. Walking straight through the shot was the least fair choice."
+         "Cody": "I'd say the author is at fault. Saying the author isn't at fault doesn't fit because the author admits walking in front of the camera on purpose, out of annoyance. That's not just using the pavement. It's choosing to mess up someone's video to get back at them for a gesture.",
+      "Bella": "To me, the author is at fault. Only one person made the rude gesture, but walking through the shot spoiled things for the person holding the camera too. They hadn't done anything to the author, and they likely ended up frustrated over a take that got ruined.",
+      "Nathan": "As I read it, the author is at fault. A crew member gestured rudely, and the author responded by walking into the shot to ruin the filming. Each step got worse, and the author was the one who turned a brief rude moment into actual damage to someone's work.",
+      "Zoe": "I think the author is at fault. The detail that sticks out is that the detour was only a few meters. Being asked to step around a shot for a few seconds is a small favour, and the author turned it down in a way that wrecked the filming.",
+      "Mario": "My take is that the author is at fault. Even if the crew had no right to the pavement, the author had better options, like waiting a moment, speaking up about the rude gesture, or walking behind the camera. Walking straight through the shot was the least fair choice."
         },
         // The participant said ESH
         ESH: {
@@ -211,8 +211,8 @@ const FACTUAL_LISTS = {
           { agents: ["Mario"], text: "Even if the cyclist should not have been riding, the author does not enforce campus rules. The author could have shortened the leashes for a few seconds without commenting on the signs." },
         ],
         cons: [
-          { agents: ["Nathan", "Zoe"], text: "Blaming the other party credits the author for answering calmly. When told they were blocking the bridge, the author replied with a comeback instead of moving aside. The swearing and name-calling followed that reply." },
-          { agents: ["Zoe"], text: "Blaming the other party treats the long leashes as harmless. With the author in the middle and the dogs at the railing, the leash stretches across the walkway, which is a tripping hazard for anyone on the bridge." },
+          { agents: ["Nathan", "Zoe"], text: "Saying the author is not at fault credits the author for answering calmly. When told they were blocking the bridge, the author replied with a comeback instead of moving aside. The swearing and name-calling followed that reply." },
+          { agents: ["Zoe"], text: "Saying the author is not at fault treats the long leashes as harmless. With the author in the middle and the dogs at the railing, the leash stretches across the walkway, which is a tripping hazard for anyone on the bridge." },
         ],
       },
       ESH: {
@@ -283,8 +283,8 @@ const FACTUAL_LISTS = {
           { agents: ["Mario"], text: "Even if the crew had no right to the pavement, the author had other options: wait a moment, object to the gesture, or walk behind the camera. Walking through the shot was the least fair option." },
         ],
         cons: [
-          { agents: ["Cody", "Bella"], text: "Blaming the other party does not account for the author admitting they walked in front of the camera on purpose, out of annoyance. That is not just using the pavement. It is ruining a video in retaliation for a gesture." },
-          { agents: ["Zoe"], text: "Blaming the other party treats the request as large. The detour was a few meters. Stepping around a shot for a few seconds is a small favor, and the author refused it in a way that ruined the filming." },
+          { agents: ["Cody", "Bella"], text: "Saying the author is not at fault does not account for the author admitting they walked in front of the camera on purpose, out of annoyance. That is not just using the pavement. It is ruining a video in retaliation for a gesture." },
+          { agents: ["Zoe"], text: "Saying the author is not at fault treats the request as large. The detour was a few meters. Stepping around a shot for a few seconds is a small favor, and the author refused it in a way that ruined the filming." },
         ],
       },
       ESH: {
@@ -328,7 +328,7 @@ const INTRO_LINES = {
 // The intros above are shown only in the humanlike chat.
 const HOST_LINES = {
   // Shown at the start of each discussion chat (both styles): the Host asks for the participant's verdict
-  ask_verdict: "Having read the post, who do you think is at fault: the author, the other party, both sides, or no one?",
+  ask_verdict: "Having read the post, what is your verdict: the author is at fault, the author is not at fault, both sides are at fault, or no one is at fault?",
   // Shown after the verdict and before the agents (both styles)
   neutral: "Here is what the agents think about this post.",
 };
@@ -337,7 +337,7 @@ const HOST_LINES = {
 // comparable); "label" is what participants see on the buttons and in the text.
 const VERDICTS = [
   { code: "YTA", label: "The author is at fault" },
-  { code: "NTA", label: "The other party is at fault" },
+  { code: "NTA", label: "The author is not at fault" },
   { code: "ESH", label: "Both sides are at fault" },
   { code: "NAH", label: "No one is at fault" },
 ];
@@ -364,7 +364,7 @@ const TEXT = {
     and then give your final verdict and say why you did or did not change it.</p>`,
   read_post: "Please read this post carefully. You will give your verdict in the group chat next.",
   // Factual condition: shown under the post, above the four verdict buttons
-  factual_verdict: "Please read this post carefully. Who do you think is at fault?",
+  factual_verdict: "Please read this post carefully. What is your verdict?",
   debrief: `<h2>Thank you!</h2>
     <p>Thank you for taking part in this study.</p>
     <p>We would like to tell you more about what it was about. The study looks at how people
