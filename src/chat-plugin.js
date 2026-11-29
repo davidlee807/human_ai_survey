@@ -15,7 +15,8 @@ var jsPsychChat = (function (jspsych) {
       //   { name, color, role: "host" | "agent" | "system", text, html }  a message
       //                       (html, if given, is shown instead of text; text is what gets logged)
       //   { input: "text", key, placeholder, min_chars, max_chars }     participant types a reply
-      //   { input: "choice", key, choices: [{ label, value, say }] }    participant clicks a button
+      //   { input: "choice", key, choices: [{ label, value, say }], compact }  participant clicks a button
+      //                       (compact: small buttons in one row, e.g. a 1-7 scale)
       //   (responses) => [steps]   steps built from earlier replies, e.g. agents answering the verdict
       script: { type: jspsych.ParameterType.COMPLEX, array: true, default: [] },
       typing: { type: jspsych.ParameterType.OBJECT, default: {} },
@@ -97,7 +98,7 @@ var jsPsychChat = (function (jspsych) {
       };
 
       const askChoice = (s) => {
-        inputArea.innerHTML = s.choices.map((c, i) => `<button class="jspsych-btn chat-choice" data-i="${i}">${c.label}</button>`).join("");
+        inputArea.innerHTML = s.choices.map((c, i) => `<button class="jspsych-btn chat-choice${s.compact ? " chat-choice-compact" : ""}" data-i="${i}">${c.label}</button>`).join("");
         inputArea.querySelectorAll(".chat-choice").forEach((b) => b.addEventListener("click", () => {
           const c = s.choices[Number(b.dataset.i)];
           answer(s.key, c.value, c.say || c.label);

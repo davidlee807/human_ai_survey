@@ -124,6 +124,8 @@ function discussionScript(postId) {
     { input: "choice", key: "verdict", choices: VERDICTS.map((v) => ({ label: v.label, value: v.code, say: v.label })) },
     host(HOST_LINES.ask_reason),
     { input: "text", key: "initial_reason", placeholder: HOST_LINES.reason_placeholder, min_chars: HOST_LINES.reason_min_chars, max_chars: 500 },
+    host(HOST_LINES.ask_confidence),
+    { input: "choice", key: "initial_confidence", compact: true, choices: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ label: String(n), value: n, say: String(n) })) },
     (r) => {
       r.agent_verdict = agentVerdictFor(r.verdict);
       return [host(HOST_LINES.neutral), ...AGENTS.map((a, i) => ({
@@ -134,6 +136,18 @@ function discussionScript(postId) {
     },
   ];
 }
+
+// A 1-7 confidence scale as radio buttons, with the end labels underneath.
+function confidenceHtml(question) {
+  const opts = [1, 2, 3, 4, 5, 6, 7].map((n) =>
+    `<label class="conf-option"><input type="radio" name="confidence" value="${n}"><span>${n}</span></label>`).join("");
+  return `<p><b>${question}</b></p><div class="conf-scale">${opts}</div>
+    <div class="conf-ends"><span>1 = ${CONFIDENCE.low}</span><span>7 = ${CONFIDENCE.high}</span></div>`;
+}
+const readConfidence = (root) => {
+  const el = root.querySelector('input[name="confidence"]:checked');
+  return el ? Number(el.value) : null;
+};
 
 function discussionBlock(d) {
   const post = POSTS[d.postId];
@@ -162,6 +176,7 @@ function discussionBlock(d) {
       initialVerdict = data.responses.verdict;
       data.verdict = initialVerdict;
       data.initial_reason = data.responses.initial_reason;
+      data.initial_confidence = data.responses.initial_confidence;
       agentVerdict = data.responses.agent_verdict;
       data.agent_verdict = agentVerdict;
     },
@@ -184,26 +199,32 @@ function discussionBlock(d) {
   // Factual: why they chose that verdict, asked on its own page before the list
   // (the humanlike chat asks the same question in the chat).
   let initialReasonText = "";
+  let initialConfidence = null;
   const initialReason = {
     type: jsPsychHtmlButtonResponse,
     stimulus: () => `<p>You said <b>“${verdictLabel(initialVerdict)}”</b>.</p><p><b>${HOST_LINES.ask_reason}</b></p>
-      <textarea id="initial-reason-box" class="reason-box" maxlength="500" placeholder="${HOST_LINES.reason_placeholder}"></textarea>`,
+      <textarea id="initial-reason-box" class="reason-box" maxlength="500" placeholder="${HOST_LINES.reason_placeholder}"></textarea>
+      ${confidenceHtml(CONFIDENCE.initial)}`,
     choices: ["Continue"],
     data: { ...tag, measure: "initial_reason" },
     on_load: () => {
       initialReasonText = "";
+      initialConfidence = null;
+      const disp = jsPsych.getDisplayElement();
       const box = document.getElementById("initial-reason-box");
-      const btn = jsPsych.getDisplayElement().querySelector("button.jspsych-btn");
+      const btn = disp.querySelector("button.jspsych-btn");
       const update = () => {
         initialReasonText = box.value.trim();
-        if (btn) btn.disabled = initialReasonText.length < HOST_LINES.reason_min_chars;
+        initialConfidence = readConfidence(disp);
+        if (btn) btn.disabled = initialReasonText.length < HOST_LINES.reason_min_chars || initialConfidence === null;
       };
-      box.addEventListener("input", update);
+      disp.querySelectorAll("input, textarea").forEach((el) => el.addEventListener("input", update));
       update();
       box.focus();
     },
     on_finish: (data) => {
       data.initial_reason = initialReasonText;
+      data.initial_confidence = initialConfidence;
     },
   };
   const factualList = {
@@ -236,29 +257,35 @@ function discussionBlock(d) {
 
   // Why the participant changed or kept their verdict (free text, required).
   let reasonText = "";
+  let finalConfidence = null;
   const reason = {
     type: jsPsychHtmlButtonResponse,
     stimulus: () => {
       const q = (finalVerdict === initialVerdict ? REASON_QUESTION.unchanged : REASON_QUESTION.changed)
         .replace("{initial}", verdictLabel(initialVerdict)).replace("{final}", verdictLabel(finalVerdict));
-      return `<p><b>${q}</b></p><textarea id="reason-box" class="reason-box" maxlength="1000" placeholder="${REASON_QUESTION.placeholder}"></textarea>`;
+      return `<p><b>${q}</b></p><textarea id="reason-box" class="reason-box" maxlength="1000" placeholder="${REASON_QUESTION.placeholder}"></textarea>
+        ${confidenceHtml(CONFIDENCE.final)}`;
     },
     choices: ["Continue"],
     data: { ...tag, measure: "reason" },
     on_load: () => {
       reasonText = "";
+      finalConfidence = null;
+      const disp = jsPsych.getDisplayElement();
       const box = document.getElementById("reason-box");
-      const btn = jsPsych.getDisplayElement().querySelector("button.jspsych-btn");
+      const btn = disp.querySelector("button.jspsych-btn");
       const update = () => {
         reasonText = box.value.trim();
-        if (btn) btn.disabled = reasonText.length < REASON_QUESTION.min_chars;
+        finalConfidence = readConfidence(disp);
+        if (btn) btn.disabled = reasonText.length < REASON_QUESTION.min_chars || finalConfidence === null;
       };
-      box.addEventListener("input", update);
+      disp.querySelectorAll("input, textarea").forEach((el) => el.addEventListener("input", update));
       update();
       box.focus();
     },
     on_finish: (data) => {
       data.reason = reasonText;
+      data.final_confidence = finalConfidence;
     },
   };
 
@@ -296,6 +323,8 @@ function summaryRow(info) {
     const ir = get("initial_reason"); // factual only: its own page; humanlike: typed in the chat
     row[`d${n}_initial_reason`] = (f.style === "factual" ? ir.initial_reason : c.initial_reason) || "";
     row[`d${n}_initial_reason_ms`] = f.style === "factual" ? ir.rt : ""; // humanlike: inside agents_ms
+    row[`d${n}_initial_confidence`] = f.style === "factual" ? ir.initial_confidence : c.initial_confidence; // 1-7, before the agents
+    row[`d${n}_final_confidence`] = why.final_confidence; // 1-7, after the final verdict
     row[`d${n}_reason`] = why.reason;
     row[`d${n}_read_post_ms`] = r.rt;
     row[`d${n}_agents_ms`] = c.rt; // time on the chat (humanlike) or the pros/cons list (factual)
@@ -309,7 +338,7 @@ function summaryRow(info) {
   const cmp = one({ measure: "comparison" });
   // "humanlike", "factual" or "same"
   row.compare_more_convincing = cmp.more_convincing;
-  row.compare_more_pushy = cmp.more_pushy;
+  row.compare_preferred = cmp.preferred;
   row.compare_comment = cmp.comment;
   row.compare_ms = cmp.rt;
   row.total_time_ms = all.last(1).values()[0].time_elapsed;
