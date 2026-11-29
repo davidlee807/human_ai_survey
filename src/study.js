@@ -72,17 +72,6 @@ const verdictButtons = {
 
 const host = (text) => ({ name: HOST.name, color: HOST.color, role: "host", text });
 
-// Opens the humanlike chat: Host welcome, each agent's intro, then the participant's.
-function introScript() {
-  return [
-    host(INTRO_LINES.welcome),
-    ...AGENTS.map((a) => ({ name: a.name, color: a.color, role: "agent", text: a.intro })),
-    host(INTRO_LINES.ask_participant),
-    { input: "text", key: "self_intro", placeholder: INTRO_LINES.participant_placeholder, min_chars: 2 },
-    host(INTRO_LINES.thanks),
-  ];
-}
-
 const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // The factual condition's list page: the agents' verdict, then PROS and CONS, each point
@@ -128,11 +117,13 @@ function generateList(root, button, onDone) {
   setTimeout(nextLine, t.first_delay);
 }
 
-// Humanlike chat: Host asks for the verdict, then the five named agents argue against it.
+// Humanlike chat: Host asks for the verdict and the reason, then the five named agents argue against it.
 function discussionScript(postId) {
   return [
     host(HOST_LINES.ask_verdict),
     { input: "choice", key: "verdict", choices: VERDICTS.map((v) => ({ label: v.label, value: v.code, say: v.label })) },
+    host(HOST_LINES.ask_reason),
+    { input: "text", key: "initial_reason", placeholder: HOST_LINES.reason_placeholder, min_chars: HOST_LINES.reason_min_chars, max_chars: 500 },
     (r) => {
       r.agent_verdict = agentVerdictFor(r.verdict);
       return [host(HOST_LINES.neutral), ...AGENTS.map((a, i) => ({
@@ -159,18 +150,18 @@ function discussionBlock(d) {
     data: { ...tag, measure: "read_post" },
   };
 
-  // Humanlike: the initial verdict is given in the chat (after the introductions),
+  // Humanlike: the initial verdict and its reason are given in the chat,
   // so this trial also holds it.
   const chat = {
     type: jsPsychChat,
     context_html: postHtml(post),
-    script: [...introScript(), ...discussionScript(d.postId)],
+    script: discussionScript(d.postId),
     typing: CONFIG.TYPING,
     data: { ...tag, measure: "agents" },
     on_finish: (data) => {
       initialVerdict = data.responses.verdict;
       data.verdict = initialVerdict;
-      data.self_intro = data.responses.self_intro;
+      data.initial_reason = data.responses.initial_reason;
       agentVerdict = data.responses.agent_verdict;
       data.agent_verdict = agentVerdict;
     },
@@ -274,6 +265,7 @@ function summaryRow(info) {
     row[`d${n}_final`] = f.verdict;
     row[`d${n}_changed`] = f.changed_to_agents;
     row[`d${n}_verdict_changed`] = f.verdict_changed;
+    row[`d${n}_initial_reason`] = c.initial_reason || ""; // humanlike only: typed in the chat before the agents
     row[`d${n}_reason`] = why.reason;
     row[`d${n}_read_post_ms`] = r.rt;
     row[`d${n}_agents_ms`] = c.rt; // time on the chat (humanlike) or the pros/cons list (factual)
@@ -284,7 +276,6 @@ function summaryRow(info) {
     row[`d${n}_tab_switches`] = jsPsych.data.getInteractionData()
       .filter({ event: "blur" }).values().filter((e) => idx.has(e.trial)).length;
   });
-  row.self_intro = one({ style: "humanlike", measure: "agents" }).self_intro;
   row.total_time_ms = all.last(1).values()[0].time_elapsed;
   return row;
 }
