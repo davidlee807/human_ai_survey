@@ -324,7 +324,7 @@ const HOST_LINES = {
   // The factual condition asks the same question on its own page after the verdict buttons.
   ask_reason: "Why do you think so? Please explain in a sentence or two.",
   reason_placeholder: "Type your reason...",
-  reason_min_chars: 10,
+  reason_min_chars: 0, // 0 = optional: Send works with an empty box
   // After the reason: the Host asks how confident they are (1-7 buttons in the chat;
   // the factual condition asks the same on its reason page)
   ask_confidence: "How confident are you in your verdict? (1 = not at all confident, 7 = completely confident)",
@@ -360,7 +360,7 @@ const REASON_QUESTION = {
   changed: "You first said “{initial}” and your final verdict is “{final}”. Why did you change your verdict?",
   unchanged: "You said “{initial}” both times. Why did you keep your verdict?",
   placeholder: "Explain in a sentence or two...",
-  min_chars: 5,
+  min_chars: 0, // 0 = optional
 };
 
 // Asked once at the end, after both posts: how the two styles compared.
@@ -375,7 +375,7 @@ const COMPARISON = {
   ],
   comment_question: "Why? Please explain in a sentence or two what made the formats feel different to you.",
   comment_placeholder: "Type your answer...",
-  comment_min_chars: 10,
+  comment_min_chars: 0, // 0 = optional
 };
 
 const TEXT = {

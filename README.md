@@ -33,7 +33,7 @@ To test a specific cell, add `?cell=3` to the URL.
 
 ## Flow
 
-Instructions → for each post (both styles): read the post → chat (Host asks the verdict with buttons, "Why do you think so?" typed, confidence 1–7 buttons, then the agents' messages or the analysis message) → final verdict → "Why did you change / keep your verdict?" (free text, required); after both posts → comparison page (which format was more convincing, which they would rather use, why) → save data → thank-you page → redirect to Prolific.
+Instructions → for each post (both styles): read the post → chat (Host asks the verdict with buttons, "Why do you think so?" typed, confidence 1–7 buttons, then the agents' messages or the analysis message) → final verdict → "Why did you change / keep your verdict?" (free text, optional); after both posts → comparison page (which format was more convincing, which they would rather use, why) → save data → thank-you page → redirect to Prolific.
 
 Because the verdict labels are written out, there is no reminder key at the top of the page any more (set `TEXT.verdict_key` to show one again).
 
