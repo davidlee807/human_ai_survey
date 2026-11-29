@@ -325,7 +325,10 @@ const HOST_LINES = {
   ask_reason: "Why do you think so? Please explain in a sentence or two.",
   reason_placeholder: "Type your reason...",
   reason_min_chars: 10,
-  // Shown after the reason and before the agents
+  // After the reason: the Host asks how confident they are (1-7 buttons in the chat;
+  // the factual condition asks the same on its reason page)
+  ask_confidence: "How confident are you in your verdict? (1 = not at all confident, 7 = completely confident)",
+  // Shown after the confidence rating and before the agents
   neutral: "Here is what the agents think about this post.",
 };
 
@@ -344,11 +347,35 @@ const verdictText = (code) => verdictLabel(code).charAt(0).toLowerCase() + verdi
 
 // Asked after the final verdict of each post. {initial} and {final} are filled in
 // with the verdict labels (e.g. "The author is at fault").
+// 1-7 confidence scale, asked right after the first verdict (before the agents) and
+// again with the "why did you change / keep" question after the final verdict.
+const CONFIDENCE = {
+  initial: "How confident are you in your verdict?",
+  final: "How confident are you in your final verdict?",
+  low: "Not at all confident",
+  high: "Completely confident",
+};
+
 const REASON_QUESTION = {
   changed: "You first said “{initial}” and your final verdict is “{final}”. Why did you change your verdict?",
   unchanged: "You said “{initial}” both times. Why did you keep your verdict?",
   placeholder: "Explain in a sentence or two...",
   min_chars: 5,
+};
+
+// Asked once at the end, after both posts: how the two styles compared.
+// The two formats are listed in the order the participant saw them.
+const COMPARISON = {
+  intro: "You saw the AI agents' views in two formats: a group chat with named agents for one post, and a list of points for the other.",
+  formats: { humanlike: "The group chat", factual: "The list of points" },
+  same: "No preference / no difference",
+  questions: [
+    { key: "more_convincing", text: "In which format were the agents' arguments more convincing to you?" },
+    { key: "preferred", text: "If you wanted AI advice on a situation like this, which format would you rather use?" },
+  ],
+  comment_question: "Why? Please explain in a sentence or two what made the formats feel different to you.",
+  comment_placeholder: "Type your answer...",
+  comment_min_chars: 10,
 };
 
 const TEXT = {
