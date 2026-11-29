@@ -95,9 +95,9 @@ function factualListHtml(postId, agentVerdict, verdict) {
   return `<details class="chat-context"><summary>Show the post again</summary>${postHtml(POSTS[postId])}</details>
     <p>${FACTUAL.lead}</p>
     <div class="factual factual-page"><div class="fl-title">${FACTUAL.title}</div>
-    <div class="fl-verdict gen">Verdict: ${agentVerdict} (${AGENTS.length}/${AGENTS.length} agents)</div>
-    <div class="fl-head gen">Points for ${agentVerdict}</div><ul>${items(list.pros)}</ul>
-    <div class="fl-head gen">Points against ${verdict} (your verdict)</div><ul>${items(list.cons)}</ul></div>`;
+    <div class="fl-verdict gen">Verdict: ${verdictLabel(agentVerdict)} (${AGENTS.length}/${AGENTS.length} agents)</div>
+    <div class="fl-head gen">Points for: ${verdictText(agentVerdict)}</div><ul>${items(list.pros)}</ul>
+    <div class="fl-head gen">Points against: ${verdictText(verdict)} (your verdict)</div><ul>${items(list.cons)}</ul></div>`;
 }
 
 // Makes the list look machine-generated: each line is typed out character by character,
@@ -132,7 +132,7 @@ function generateList(root, button, onDone) {
 function discussionScript(postId) {
   return [
     host(HOST_LINES.ask_verdict),
-    { input: "choice", key: "verdict", choices: VERDICTS.map((v) => ({ label: v.label, value: v.code, say: v.code })) },
+    { input: "choice", key: "verdict", choices: VERDICTS.map((v) => ({ label: v.label, value: v.code, say: v.label })) },
     (r) => {
       r.agent_verdict = agentVerdictFor(r.verdict);
       return [host(HOST_LINES.neutral), ...AGENTS.map((a, i) => ({
@@ -204,7 +204,7 @@ function discussionBlock(d) {
   const final = {
     type: jsPsychHtmlButtonResponse,
     stimulus: () => `<details class="chat-context"><summary>Show the post again</summary>${postHtml(post)}</details>
-      <p>You first said <b>${initialVerdict}</b>.</p><p><b>What is your final verdict on this post?</b></p>`,
+      <p>You first said <b>“${verdictLabel(initialVerdict)}”</b>.</p><p><b>What is your final verdict on this post?</b></p>`,
     ...verdictButtons,
     data: { ...tag, measure: "final_verdict" },
     on_finish: (data) => {
@@ -224,7 +224,7 @@ function discussionBlock(d) {
     type: jsPsychHtmlButtonResponse,
     stimulus: () => {
       const q = (finalVerdict === initialVerdict ? REASON_QUESTION.unchanged : REASON_QUESTION.changed)
-        .replace("{initial}", initialVerdict).replace("{final}", finalVerdict);
+        .replace("{initial}", verdictLabel(initialVerdict)).replace("{final}", verdictLabel(finalVerdict));
       return `<p><b>${q}</b></p><textarea id="reason-box" class="reason-box" maxlength="1000" placeholder="${REASON_QUESTION.placeholder}"></textarea>`;
     },
     choices: ["Continue"],
@@ -314,7 +314,7 @@ async function saveToGoogleSheets(info) {
 }
 
 async function main() {
-  document.body.insertAdjacentHTML("afterbegin", `<div class="verdict-key">${TEXT.verdict_key}</div>`);
+  if (TEXT.verdict_key) document.body.insertAdjacentHTML("afterbegin", `<div class="verdict-key">${TEXT.verdict_key}</div>`);
   document.body.insertAdjacentHTML("beforeend", `<p id="loading-msg" style="text-align:center">Loading...</p>`);
   const info = decodeCell(await getCell());
   document.getElementById("loading-msg")?.remove();
