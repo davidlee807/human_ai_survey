@@ -210,7 +210,7 @@ function discussionBlock(d) {
     },
   };
 
-  // Why the participant changed or kept their verdict (free text, required).
+  // Why the participant changed or kept their verdict (free text, optional).
   let reasonText = "";
   let finalConfidence = null;
   const reason = {
