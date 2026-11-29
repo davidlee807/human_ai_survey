@@ -171,7 +171,7 @@ function discussionBlock(d) {
   const readAndVote = {
     type: jsPsychHtmlButtonResponse,
     on_start: () => document.body.classList.add("show-verdict-key"),
-    stimulus: `<p class="step">Post ${d.n} of 2</p>${postHtml(post)}<p><b>${TEXT.factual_verdict}</b></p>`,
+    stimulus: `<p class="step">Post ${d.n} of 2</p>${postHtml(post)}<p>${TEXT.factual_verdict}</p><p><b>${HOST_LINES.ask_verdict}</b></p>`,
     ...verdictButtons,
     data: { ...tag, measure: "read_post" },
     on_finish: (data) => {
@@ -179,6 +179,31 @@ function discussionBlock(d) {
       data.verdict = initialVerdict;
       agentVerdict = agentVerdictFor(initialVerdict);
       data.agent_verdict = agentVerdict;
+    },
+  };
+  // Factual: why they chose that verdict, asked on its own page before the list
+  // (the humanlike chat asks the same question in the chat).
+  let initialReasonText = "";
+  const initialReason = {
+    type: jsPsychHtmlButtonResponse,
+    stimulus: () => `<p>You said <b>“${verdictLabel(initialVerdict)}”</b>.</p><p><b>${HOST_LINES.ask_reason}</b></p>
+      <textarea id="initial-reason-box" class="reason-box" maxlength="500" placeholder="${HOST_LINES.reason_placeholder}"></textarea>`,
+    choices: ["Continue"],
+    data: { ...tag, measure: "initial_reason" },
+    on_load: () => {
+      initialReasonText = "";
+      const box = document.getElementById("initial-reason-box");
+      const btn = jsPsych.getDisplayElement().querySelector("button.jspsych-btn");
+      const update = () => {
+        initialReasonText = box.value.trim();
+        if (btn) btn.disabled = initialReasonText.length < HOST_LINES.reason_min_chars;
+      };
+      box.addEventListener("input", update);
+      update();
+      box.focus();
+    },
+    on_finish: (data) => {
+      data.initial_reason = initialReasonText;
     },
   };
   const factualList = {
@@ -237,7 +262,7 @@ function discussionBlock(d) {
     },
   };
 
-  const shown = d.style === "factual" ? [readAndVote, factualList] : [read, chat];
+  const shown = d.style === "factual" ? [readAndVote, initialReason, factualList] : [read, chat];
   return [...shown, final, reason];
 }
 
@@ -265,14 +290,16 @@ function summaryRow(info) {
     row[`d${n}_final`] = f.verdict;
     row[`d${n}_changed`] = f.changed_to_agents;
     row[`d${n}_verdict_changed`] = f.verdict_changed;
-    row[`d${n}_initial_reason`] = c.initial_reason || ""; // humanlike only: typed in the chat before the agents
+    const ir = get("initial_reason"); // factual only: its own page; humanlike: typed in the chat
+    row[`d${n}_initial_reason`] = (f.style === "factual" ? ir.initial_reason : c.initial_reason) || "";
+    row[`d${n}_initial_reason_ms`] = f.style === "factual" ? ir.rt : ""; // humanlike: inside agents_ms
     row[`d${n}_reason`] = why.reason;
     row[`d${n}_read_post_ms`] = r.rt;
     row[`d${n}_agents_ms`] = c.rt; // time on the chat (humanlike) or the pros/cons list (factual)
     row[`d${n}_final_verdict_ms`] = f.rt;
     row[`d${n}_reason_ms`] = why.rt;
     // Times the participant left the tab or window while on this post's pages.
-    const idx = new Set([r, c, f, why].map((t) => t.trial_index));
+    const idx = new Set([r, ir, c, f, why].map((t) => t.trial_index));
     row[`d${n}_tab_switches`] = jsPsych.data.getInteractionData()
       .filter({ event: "blur" }).values().filter((e) => idx.has(e.trial)).length;
   });

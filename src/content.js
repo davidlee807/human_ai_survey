@@ -320,7 +320,8 @@ const AGREE_PREFIX = "I agree with {name}. ";
 const HOST_LINES = {
   // First line of the chat: the Host asks for the participant's verdict
   ask_verdict: "Having read the post, what is your verdict: the author is at fault, the author is not at fault, both sides are at fault, or no one is at fault?",
-  // After the verdict: the Host asks for the reason, which the participant types in the chat
+  // After the verdict: the Host asks for the reason, which the participant types in the chat.
+  // The factual condition asks the same question on its own page after the verdict buttons.
   ask_reason: "Why do you think so? Please explain in a sentence or two.",
   reason_placeholder: "Type your reason...",
   reason_min_chars: 10,
@@ -359,7 +360,8 @@ const TEXT = {
     and then give your final verdict and say why you did or did not change it.</p>`,
   read_post: "Please read this post carefully. You will give your verdict in the group chat next.",
   // Factual condition: shown under the post, above the four verdict buttons
-  factual_verdict: "Please read this post carefully. What is your verdict?",
+  // followed by the Host's own question (HOST_LINES.ask_verdict), so both styles ask the same way
+  factual_verdict: "Please read this post carefully.",
   debrief: `<h2>Thank you!</h2>
     <p>Thank you for taking part in this study.</p>
     <p>We would like to tell you more about what it was about. The study looks at how people
