@@ -157,11 +157,11 @@ const POSTS = {
 // humanlike condition, and the 2nd and 4th agents are also listed on the point of the
 // agent before them, which mirrors "I agree with Cody/Nathan" in the humanlike chat.
 const FACTUAL = {
-  // Heading of the pros/cons page (the factual condition has no chat and no Host).
+  // Sender name of the analysis message in the chat.
   title: "AI agents' analysis",
-  // Shown above the list, like the Host's "Here is what the agents think about this post." in the chat.
+  // The Host's line before the analysis (the humanlike chat uses HOST_LINES.neutral).
   lead: "Five AI agents analyzed this post. Here is their combined analysis.",
-  // How each agent is named in the list. Neutral labels, so the factual chat has no names.
+  // How each agent is named in the list. Neutral labels, so the factual style has no names.
   labels: { Cody: "Agent 1", Bella: "Agent 2", Nathan: "Agent 3", Zoe: "Agent 4", Mario: "Agent 5" },
 };
 
@@ -386,10 +386,8 @@ const TEXT = {
     of points. After that, you will give your final verdict and say why you
     kept or changed it.</p>
     <p>At the end, you will compare the two formats. The study takes about 5–7 minutes.</p>`,
-  read_post: "Please read this post carefully. You will give your verdict in the group chat next.",
-  // Factual condition: shown under the post, above the four verdict buttons
-  // followed by the Host's own question (HOST_LINES.ask_verdict), so both styles ask the same way
-  factual_verdict: "Please read this post carefully.",
+  // Shown under the post in both styles
+  read_post: "Please read this post carefully. You will give your verdict on the next screen.",
   debrief: `<h2>Thank you!</h2>
     <p>Thank you for taking part in this study.</p>
     <p>We'd like to tell you more about this study. It looks at how people

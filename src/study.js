@@ -74,24 +74,25 @@ const host = (text) => ({ name: HOST.name, color: HOST.color, role: "host", text
 
 const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// The factual condition's list page: the agents' verdict, then PROS and CONS, each point
-// with the agents that agree with it. Shown as a plain page, not in the chat.
-function factualListHtml(postId, agentVerdict, verdict) {
+// The factual condition's analysis, posted as one message in the chat: the agents' verdict,
+// then the points for it and against the participant's verdict, each point with the agents
+// that agree with it. Returns { html, text } (text is what gets logged).
+function factualListMessage(postId, agentVerdict, verdict) {
   const list = FACTUAL_LISTS[postId][agentVerdict][verdict];
   const who = (p) => p.agents.map((n) => FACTUAL.labels[n] || n).join(", ");
   // Every "gen" element is typed out in order by generateList() below.
   const items = (points) => points.map((p) => `<li><span class="gen">${escapeHtml(p.text)}</span><span class="fl-agents gen">Agreed by: ${who(p)} (${p.agents.length}/${AGENTS.length})</span></li>`).join("");
-  return `<details class="chat-context"><summary>Show the post again</summary>${postHtml(POSTS[postId])}</details>
-    <p>${FACTUAL.lead}</p>
-    <div class="factual factual-page"><div class="fl-title">${FACTUAL.title}</div>
+  const html = `<div class="factual">
     <div class="fl-verdict gen">Verdict: ${verdictLabel(agentVerdict)} (${AGENTS.length}/${AGENTS.length} agents)</div>
     <div class="fl-head gen">Points for: ${verdictText(agentVerdict)}</div><ul>${items(list.pros)}</ul>
     <div class="fl-head gen">Points against: ${verdictText(verdict)} (your verdict)</div><ul>${items(list.cons)}</ul></div>`;
+  const text = [`Verdict: ${verdictLabel(agentVerdict)}`, ...list.pros.map((p) => p.text), ...list.cons.map((p) => p.text)].join(" | ");
+  return { html, text };
 }
 
 // Makes the list look machine-generated: each line is typed out character by character,
-// one line after another, with a cursor. Continue is enabled once the whole list is out.
-function generateList(root, button, onDone) {
+// one line after another, with a cursor. onStep runs after each step (to keep the chat scrolled).
+function generateList(root, button, onDone, onStep) {
   const t = CONFIG.LIST_TYPING;
   const lines = [...root.querySelectorAll(".gen")].map((el) => ({ el, text: el.textContent }));
   lines.forEach(({ el }) => { el.textContent = ""; el.classList.add("gen-wait"); });
@@ -109,6 +110,7 @@ function generateList(root, button, onDone) {
     const tick = () => {
       n = Math.min(text.length, n + t.chars_per_step);
       el.textContent = text.slice(0, n);
+      if (onStep) onStep();
       if (n < text.length) setTimeout(tick, t.ms_per_step);
       else setTimeout(nextLine, t.pause_between_lines);
     };
@@ -117,8 +119,10 @@ function generateList(root, button, onDone) {
   setTimeout(nextLine, t.first_delay);
 }
 
-// Humanlike chat: Host asks for the verdict and the reason, then the five named agents argue against it.
-function discussionScript(postId) {
+// Both styles use the same chat: the Host asks for the verdict, the reason and the confidence.
+// Then, humanlike: the five named agents each post their message; factual: one "AI agents'
+// analysis" message with the pros/cons list, typed out line by line.
+function discussionScript(postId, style) {
   return [
     host(HOST_LINES.ask_verdict),
     { input: "choice", key: "verdict", choices: VERDICTS.map((v) => ({ label: v.label, value: v.code, say: v.label })) },
@@ -128,6 +132,13 @@ function discussionScript(postId) {
     { input: "choice", key: "initial_confidence", compact: true, choices: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ label: String(n), value: n, say: String(n) })) },
     (r) => {
       r.agent_verdict = agentVerdictFor(r.verdict);
+      if (style === "factual") {
+        const m = factualListMessage(postId, r.agent_verdict, r.verdict);
+        return [host(FACTUAL.lead), {
+          name: FACTUAL.title, color: "#6b7280", role: "system", text: m.text, html: m.html,
+          render: (el, done, scroll) => generateList(el, null, done, scroll),
+        }];
+      }
       return [host(HOST_LINES.neutral), ...AGENTS.map((a, i) => ({
         name: a.name, color: a.color, role: "agent",
         text: (i === 1 || i === 3 ? AGREE_PREFIX.replace("{name}", AGENTS[i - 1].name) : "") +
@@ -160,16 +171,16 @@ function discussionBlock(d) {
     type: jsPsychHtmlButtonResponse,
     on_start: () => document.body.classList.add("show-verdict-key"),
     stimulus: `<p class="step">Post ${d.n} of 2</p>${postHtml(post)}<p>${TEXT.read_post}</p>`,
-    choices: ["Go to the group chat"],
+    choices: ["Continue"],
     data: { ...tag, measure: "read_post" },
   };
 
-  // Humanlike: the initial verdict and its reason are given in the chat,
-  // so this trial also holds it.
+  // Both styles: the initial verdict, reason and confidence are given in the chat,
+  // so this trial also holds them.
   const chat = {
     type: jsPsychChat,
     context_html: postHtml(post),
-    script: discussionScript(d.postId),
+    script: discussionScript(d.postId, d.style),
     typing: CONFIG.TYPING,
     data: { ...tag, measure: "agents" },
     on_finish: (data) => {
@@ -179,62 +190,6 @@ function discussionBlock(d) {
       data.initial_confidence = data.responses.initial_confidence;
       agentVerdict = data.responses.agent_verdict;
       data.agent_verdict = agentVerdict;
-    },
-  };
-
-  // Factual: the post with the four verdict buttons on one page, then the pros/cons list page.
-  const readAndVote = {
-    type: jsPsychHtmlButtonResponse,
-    on_start: () => document.body.classList.add("show-verdict-key"),
-    stimulus: `<p class="step">Post ${d.n} of 2</p>${postHtml(post)}<p>${TEXT.factual_verdict}</p><p><b>${HOST_LINES.ask_verdict}</b></p>`,
-    ...verdictButtons,
-    data: { ...tag, measure: "read_post" },
-    on_finish: (data) => {
-      initialVerdict = VERDICTS[data.response].code;
-      data.verdict = initialVerdict;
-      agentVerdict = agentVerdictFor(initialVerdict);
-      data.agent_verdict = agentVerdict;
-    },
-  };
-  // Factual: why they chose that verdict, asked on its own page before the list
-  // (the humanlike chat asks the same question in the chat).
-  let initialReasonText = "";
-  let initialConfidence = null;
-  const initialReason = {
-    type: jsPsychHtmlButtonResponse,
-    stimulus: () => `<p>You said <b>“${verdictLabel(initialVerdict)}”</b>.</p><p><b>${HOST_LINES.ask_reason}</b></p>
-      <textarea id="initial-reason-box" class="reason-box" maxlength="500" placeholder="${HOST_LINES.reason_placeholder}"></textarea>
-      ${confidenceHtml(CONFIDENCE.initial)}`,
-    choices: ["Continue"],
-    data: { ...tag, measure: "initial_reason" },
-    on_load: () => {
-      initialReasonText = "";
-      initialConfidence = null;
-      const disp = jsPsych.getDisplayElement();
-      const box = document.getElementById("initial-reason-box");
-      const btn = disp.querySelector("button.jspsych-btn");
-      const update = () => {
-        initialReasonText = box.value.trim();
-        initialConfidence = readConfidence(disp);
-        if (btn) btn.disabled = initialReasonText.length < HOST_LINES.reason_min_chars || initialConfidence === null;
-      };
-      disp.querySelectorAll("input, textarea").forEach((el) => el.addEventListener("input", update));
-      update();
-      box.focus();
-    },
-    on_finish: (data) => {
-      data.initial_reason = initialReasonText;
-      data.initial_confidence = initialConfidence;
-    },
-  };
-  const factualList = {
-    type: jsPsychHtmlButtonResponse,
-    stimulus: () => factualListHtml(d.postId, agentVerdict, initialVerdict),
-    choices: ["Continue"],
-    data: { ...tag, measure: "agents" },
-    on_load: () => {
-      const disp = jsPsych.getDisplayElement();
-      generateList(disp.querySelector(".factual-page"), disp.querySelector("button.jspsych-btn"));
     },
   };
 
@@ -289,8 +244,7 @@ function discussionBlock(d) {
     },
   };
 
-  const shown = d.style === "factual" ? [readAndVote, initialReason, factualList] : [read, chat];
-  return [...shown, final, reason];
+  return [read, chat, final, reason];
 }
 
 // Answers from the end-of-study comparison page (filled when its Continue is clicked).
@@ -320,18 +274,16 @@ function summaryRow(info) {
     row[`d${n}_final`] = f.verdict;
     row[`d${n}_changed`] = f.changed_to_agents;
     row[`d${n}_verdict_changed`] = f.verdict_changed;
-    const ir = get("initial_reason"); // factual only: its own page; humanlike: typed in the chat
-    row[`d${n}_initial_reason`] = (f.style === "factual" ? ir.initial_reason : c.initial_reason) || "";
-    row[`d${n}_initial_reason_ms`] = f.style === "factual" ? ir.rt : ""; // humanlike: inside agents_ms
-    row[`d${n}_initial_confidence`] = f.style === "factual" ? ir.initial_confidence : c.initial_confidence; // 1-7, before the agents
+    row[`d${n}_initial_reason`] = c.initial_reason || ""; // typed in the chat, before the agents
+    row[`d${n}_initial_confidence`] = c.initial_confidence; // 1-7, in the chat, before the agents
     row[`d${n}_final_confidence`] = why.final_confidence; // 1-7, after the final verdict
     row[`d${n}_reason`] = why.reason;
     row[`d${n}_read_post_ms`] = r.rt;
-    row[`d${n}_agents_ms`] = c.rt; // time on the chat (humanlike) or the pros/cons list (factual)
+    row[`d${n}_agents_ms`] = c.rt; // time in the chat (questions + the agents' messages or the list)
     row[`d${n}_final_verdict_ms`] = f.rt;
     row[`d${n}_reason_ms`] = why.rt;
     // Times the participant left the tab or window while on this post's pages.
-    const idx = new Set([r, ir, c, f, why].map((t) => t.trial_index));
+    const idx = new Set([r, c, f, why].map((t) => t.trial_index));
     row[`d${n}_tab_switches`] = jsPsych.data.getInteractionData()
       .filter({ event: "blur" }).values().filter((e) => idx.has(e.trial)).length;
   });
