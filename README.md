@@ -4,7 +4,7 @@ Open `index.html` in a browser to try it. All libraries are in `lib/`, so it nee
 
 ## What to edit
 
-- `src/content.js`: the two AITA posts, the agents' self-introductions and the Host's opening lines (`INTRO_LINES`), the five agents' humanlike messages (`agent_messages[agent verdict][participant verdict][agent]`), the factual pros/cons lists (`FACTUAL_LISTS[post][agent verdict][participant verdict]`), the Host lines, the "why did you change / keep your verdict" question (`REASON_QUESTION`), and the debrief text. There is no consent page (pilot only). Search for `[PLACEHOLDER]`.
+- `src/content.js`: the two AITA posts, the five agents' humanlike messages (`agent_messages[agent verdict][participant verdict][agent]`), the factual pros/cons lists (`FACTUAL_LISTS[post][agent verdict][participant verdict]`), the Host lines, the "why did you change / keep your verdict" question (`REASON_QUESTION`), and the debrief text. There is no consent page (pilot only). Search for `[PLACEHOLDER]`.
 - `src/config.js`: the Google Sheets URL, your Prolific completion code, and the typing speed.
 
 Participants choose from four verdicts, shown as plain labels: "The author is at fault" (saved as `YTA`), "The author is not at fault" (`NTA`), "Both sides are at fault" (`ESH`) and "No one is at fault" (`NAH`). The data keeps the Reddit codes. The labels are in `VERDICTS` in `src/content.js`, and the agents' messages use the same wording (and say "the author" rather than "OP"). The agents always argue against the participant's first verdict on that post: YTA gets NTA, NTA gets YTA, and ESH or NAH gets YTA or NTA at random (50/50).
@@ -15,7 +15,7 @@ Every participant reads both posts and sees both agent styles, one per post. The
 
 | Style | Chat after the participant's verdict |
 |---|---|
-| humanlike | The chat opens with introductions (Host welcome, each named agent, the participant types a one-sentence intro). After the verdict, the Host line, then the 5 named agents each post their message. The 2nd and 4th open with "I agree with <previous agent>." |
+| humanlike | No introductions. The Host asks for the verdict (buttons), then asks why and the participant types a reason, then the Host line, then the 5 named agents each post their message. The 2nd and 4th open with "I agree with <previous agent>." |
 | factual | No chat and no Host. The post is shown with the four verdict buttons under it. Then a separate page (not a chat) shows the agents' analysis: the agents' verdict (5/5), PROS (points for the agents' verdict) and CONS (points against the participant's verdict), each point marked with the agents that agree with it (Agent 1 to 5). The list types itself out line by line, as if generated (about 4–5 s; speed in `CONFIG.LIST_TYPING`), and Continue unlocks when it is done. |
 
 Each factual point is one agent's humanlike message, and the 2nd and 4th agents are also listed on the point of the agent before them, matching "I agree with …" in the humanlike chat.
@@ -55,7 +55,7 @@ The URL only lets the page add rows and ask for a cell; it can't read your Sheet
 
 ## Data
 
-One row per participant (the `summary` tab of the Google Sheet): `cell`, `group` (`factual_first` or `humanlike_first`), `first_style`, `first_post`, and for each discussion (`d1_`, `d2_`): `post`, `style`, `initial`, `agent_verdict`, `final`, `changed` (final verdict is the one the agents argued), `verdict_changed` (any change of verdict), `reason` (why they changed or kept it), and the times in ms `read_post_ms` (factual: includes giving the verdict), `agents_ms` (time on the chat or the pros/cons page), `final_verdict_ms`, `reason_ms`, plus `tab_switches`. Also `self_intro` (typed in the humanlike chat), `instructions_ms`, `total_time_ms`, `started_at` (page opened), `finished_at` and `is_mobile`.
+One row per participant (the `summary` tab of the Google Sheet): `cell`, `group` (`factual_first` or `humanlike_first`), `first_style`, `first_post`, and for each discussion (`d1_`, `d2_`): `post`, `style`, `initial`, `agent_verdict`, `final`, `changed` (final verdict is the one the agents argued), `verdict_changed` (any change of verdict), `initial_reason` (humanlike only: the reason typed in the chat before the agents), `reason` (why they changed or kept it), and the times in ms `read_post_ms` (factual: includes giving the verdict), `agents_ms` (time on the chat or the pros/cons page), `final_verdict_ms`, `reason_ms`, plus `tab_switches`. Also `instructions_ms`, `total_time_ms`, `started_at` (page opened), `finished_at` and `is_mobile`.
 
 For testing without the Sheet, clear `GOOGLE_SHEETS_URL` and add `?download=1` to the URL to download the data at the end.
 

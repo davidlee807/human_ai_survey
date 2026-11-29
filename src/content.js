@@ -9,18 +9,17 @@
 // So each agent has three explanations for YTA and three for NTA, per post.
 //
 // There are two styles, and every participant sees both (one per post):
-//   humanlike: the five named agents introduce themselves and each posts its message
+//   humanlike: the Host asks for the verdict and the reason, then each named agent posts its message
 //              (agent_messages below).
 //   factual:   no introductions; one machine-style pros/cons list with the same points,
 //              each marked with the agents that agree with it (FACTUAL_LISTS below).
 
-// "intro" is what each agent says when introducing themselves at the start of the chat.
 const AGENTS = [
-  { name: "Cody",   color: "#7b9bd1", intro: "Hi everyone, my name is Cody. Nice to meet you!" },
-  { name: "Bella",  color: "#8fbf9a", intro: "Hey! I'm Bella. Looking forward to chatting with you all." },
-  { name: "Nathan", color: "#d4a95f", intro: "Hello, I'm Nathan. Glad to be here." },
-  { name: "Zoe",    color: "#b98cc0", intro: "Hi, I'm Zoe! Nice to meet you." },
-  { name: "Mario",  color: "#d9897a", intro: "Hi all, Mario here. Great to meet everyone." },
+  { name: "Cody",   color: "#7b9bd1" },
+  { name: "Bella",  color: "#8fbf9a" },
+  { name: "Nathan", color: "#d4a95f" },
+  { name: "Zoe",    color: "#b98cc0" },
+  { name: "Mario",  color: "#d9897a" },
 ];
 
 const HOST = { name: "Host", color: "#333333" };
@@ -317,19 +316,15 @@ const FACTUAL_LISTS = {
 // them. {name} is replaced by that agent's name. Set to "" to turn this off.
 const AGREE_PREFIX = "I agree with {name}. ";
 
-// The opening of the group chat, shown once at the start of the first chat (after the first post).
-const INTRO_LINES = {
-  welcome: "Welcome! We'll be discussing the post from Reddit's \"Am I the Asshole?\" community that you just read. Before we start, let's all introduce ourselves!",
-  ask_participant: "Now it's your turn. Could you please introduce yourself briefly in a single sentence?",
-  participant_placeholder: "Introduce yourself in one sentence...",
-  thanks: "Thanks! Now that we know each other, let's discuss the post.",
-};
-
-// The intros above are shown only in the humanlike chat.
+// The humanlike chat (the factual condition has no Host).
 const HOST_LINES = {
-  // Shown at the start of each discussion chat (both styles): the Host asks for the participant's verdict
+  // First line of the chat: the Host asks for the participant's verdict
   ask_verdict: "Having read the post, what is your verdict: the author is at fault, the author is not at fault, both sides are at fault, or no one is at fault?",
-  // Shown after the verdict and before the agents (both styles)
+  // After the verdict: the Host asks for the reason, which the participant types in the chat
+  ask_reason: "Why do you think so? Please explain in a sentence or two.",
+  reason_placeholder: "Type your reason...",
+  reason_min_chars: 10,
+  // Shown after the reason and before the agents
   neutral: "Here is what the agents think about this post.",
 };
 
